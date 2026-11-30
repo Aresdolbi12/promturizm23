@@ -162,3 +162,14 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
     @keyframes turn-print { from { transform: translateY(18px) rotate(7deg); } to { transform: rotate(1deg); } }
   }
 }
+#registration {
+  --reg-heading-font: "Lobster Print", Georgia, serif;
+  --reg-paper: #fff4d8;
+  --reg-ink: #322a21;
+  --reg-muted: #685540;
+  --reg-line: #ae985d;
+  --reg-accent: #254b3c;
+  --reg-on-accent: #fff5d9;
+  --reg-wash: #f0e5c5;
+  --reg-radius: 6px;
+}

@@ -2,6 +2,7 @@
     <meta name="robots" content="noindex,nofollow">
     <link rel="icon" href="/promturizm23/brand/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/promturizm23/designs/registration.css">
+    <script type="module" src="/promturizm23/designs/registration.js"></script>
     <title>Слои материала · ЮгПромТуризм</title><link rel="stylesheet" href="/promturizm23/designs/layers/layers.css">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/promturizm23/designs/layers/yeseva-cyrillic.woff2">
     <script type="module" src="/promturizm23/designs/layers/layers.js"></script>
@@ -63,23 +64,61 @@
         <h2 id="ly-region-title">За проходной</h2><p>Экскурсии предприятий из краевого каталога промышленного туризма.</p></div>
         <ul><li><a href="https://vitrina.promkuban.ru/tourism/companies/fablab-nashego-goroda-1789484933"><span>Краснодар</span><strong>Фаблаб «Станция»</strong><span aria-hidden="true">↗</span></a></li><li><a href="https://vitrina.promkuban.ru/tourism/companies/ekskursiya-v-mir-vinodeliya-ot-sazhentsa-do-butylki-"><span>Тамань</span><strong>Центр энологии Château Tamagne</strong><span aria-hidden="true">↗</span></a></li><li><a href="https://vitrina.promkuban.ru/tourism/companies/ekskursiya-novoplast-yug-kachestvo-v-detalyakh-chas-na-proizvodstve-"><span>Кущёвская</span><strong>«НовоПласт-Юг»</strong><span aria-hidden="true">↗</span></a></li><li><a href="https://vitrina.promkuban.ru/tourism/companies/ekskursiya-na-proizvodstvo-dymokhodov-prok"><span>Армавир</span><strong>Завод «ПРОК»</strong><span aria-hidden="true">↗</span></a></li></ul>
       </section>
-      <section class="ly-register ly-padding" id="registration" aria-labelledby="ly-registration-title"><h2 id="ly-registration-title">Регистрация</h2><div class="signup">
-    <div class="signup-site"><h3>На сайте</h3>
-      <p class="signup-note" id="signup-demo">Форма для просмотра. Данные не отправляются.</p>
-      <form class="signup-form" method="dialog" aria-describedby="signup-demo" aria-label="Регистрация на сайте">
-        <label>Имя и фамилия
-    <input type="text" maxlength="120" required autocomplete="off"></label><label>Организация
-    <input type="text" maxlength="180" required autocomplete="off"></label><label>Электронная почта
-    <input type="email" maxlength="254" required autocomplete="off"></label>
-        
-        <button class="signup-submit" type="submit" disabled>Отправить заявку</button>
-      </form>
+      <section class="ly-register ly-padding" id="registration" aria-labelledby="ly-registration-title"><h2 id="ly-registration-title">Регистрация</h2><div class="reg-shell" data-registration data-reg-default="max">
+    <div class="reg-channel-list" aria-label="Способ регистрации">
+      <a class="reg-channel" href="#registration-max" id="reg-tab-max"><span class="reg-channel-icon reg-icon-chat" aria-hidden="true"></span>Через MAX</a>
+      <a class="reg-channel" href="#registration-site" id="reg-tab-site"><span class="reg-channel-icon reg-icon-form" aria-hidden="true"></span>На сайте</a>
     </div>
-    <div class="signup-max"><h3>В MAX</h3>
-      <p>Те же три поля можно заполнить в диалоге с ботом форума. Достаточно зарегистрироваться один раз.</p>
-      <details><summary>Как проходит запись</summary>
-        <ol><li>Запустите бота и подтвердите согласие на обработку данных.</li><li>По очереди укажите имя, организацию и электронную почту.</li><li>Бот подтвердит приём заявки в чате.</li></ol>
+    <div class="reg-frame">
+      <div class="reg-panel" id="registration-max" data-reg-panel="max"><div class="reg-panel-inner reg-max-layout">
+    <div class="reg-max-intro"><h3 class="reg-title">Заявка в чате</h3>
+      <p class="reg-intro">Бот спросит имя, организацию и электронную почту. Перед отправкой вы сможете проверить ответы.</p>
+      <p class="reg-caption">Демонстрация в браузере. Используйте вымышленные данные.</p>
+    </div>
+    <div class="reg-sample" aria-label="Пример проверки в чате">
+    <div class="reg-sample-label">Образец заявки</div>
+    <p class="reg-sample-message">Анна<br>Волкова</p>
+    <div class="reg-sample-foot">Мастерская «Пример» <span>anna@example.org</span></div>
+  </div>
+    <details class="reg-demo" id="max-dialog" data-max-demo>
+        <summary class="reg-primary"><span class="reg-demo-open">Попробовать диалог</span><span class="reg-demo-close">Свернуть диалог</span><span class="reg-demo-arrow" aria-hidden="true">→</span></summary>
+        <div data-max-demo-host><p class="reg-intro">Бот попросит согласие, имя, организацию и почту. Чтобы пройти демонстрацию в этой вкладке, включите JavaScript.</p></div>
       </details>
+  </div></div>
+      <div class="reg-panel" id="registration-site" data-reg-panel="site"><div class="reg-panel-inner reg-site-body">
+    <div class="reg-form-heading"><h3 class="reg-title">Данные участника</h3>
+      <p class="reg-intro">Попробуйте заполнить форму вымышленными данными. Проверка проходит в этой вкладке.</p></div>
+    <form class="reg-form" method="dialog"  data-reg-form="demo" aria-label="Регистрация на сайте">
+      <div class="reg-fields"><div class="reg-field">
+    <label class="reg-label" for="reg-name">Имя и фамилия</label>
+    <input id="reg-name" class="reg-input" data-reg-key="name" type="text" minlength="2"
+      autocomplete="off"
+      maxlength="120" placeholder="Анна Иванова" required aria-describedby="reg-name-error">
+    <span id="reg-name-error" class="reg-error" hidden></span>
+  </div><div class="reg-field">
+    <label class="reg-label" for="reg-organization">Организация</label>
+    <input id="reg-organization" class="reg-input" data-reg-key="organization" type="text" minlength="2"
+      autocomplete="off"
+      maxlength="180" placeholder="Название организации" required aria-describedby="reg-organization-error">
+    <span id="reg-organization-error" class="reg-error" hidden></span>
+  </div><div class="reg-field">
+    <label class="reg-label" for="reg-email">Электронная почта</label>
+    <input id="reg-email" class="reg-input" data-reg-key="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false"
+      autocomplete="off"
+      maxlength="254" placeholder="anna@example.ru" required aria-describedby="reg-email-error">
+    <span id="reg-email-error" class="reg-error" hidden></span>
+  </div></div>
+      
+      <div class="reg-form-end"><button type="submit" class="reg-primary" disabled>Проверить заявку <span aria-hidden="true">→</span></button></div>
+      
+      <noscript><p class="reg-caption">Для проверки демонстрационной формы включите JavaScript.</p></noscript>
+    </form>
+    <div class="reg-result" data-reg-result hidden>
+      <div class="reg-result-mark" aria-hidden="true">✓</div><div><h4 tabindex="-1">Форма заполнена верно</h4>
+      <p>Демонстрация завершена. Заявка организаторам не отправлялась.</p>
+      <button class="reg-text-action" type="button">Проверить ещё раз</button></div>
+    </div>
+  </div></div>
     </div></div></section>
     </main><footer class="ly-footer"><strong>ЮгПромТуризм</strong><a href="/promturizm23/designs/layers/sources.txt">Фотографии и источники</a>
       <a href="/promturizm23/">Все варианты сайта ↗</a><a href="#main">В начало ↑</a>

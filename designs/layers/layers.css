@@ -164,3 +164,14 @@ h2 { color: var(--wine); font: 400 clamp(2.7rem,5.3vw,6.3rem)/1.05 var(--display
   .ly-sample { transition:none; }
   .ly-sample:hover { translate:none; }
 }
+#registration {
+  --reg-heading-font: var(--display);
+  --reg-paper: #fff3df;
+  --reg-ink: #412131;
+  --reg-muted: #705549;
+  --reg-line: #a68174;
+  --reg-accent: #6e3044;
+  --reg-on-accent: #fffbf0;
+  --reg-wash: #f0dcd0;
+  --reg-radius: 10px;
+}

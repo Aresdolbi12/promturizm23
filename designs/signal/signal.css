@@ -743,3 +743,14 @@ body {
     display: none;
   }
 }
+#registration {
+  --reg-heading-font: var(--display);
+  --reg-paper: #262924;
+  --reg-ink: #f1f2e8;
+  --reg-muted: #ced0b9;
+  --reg-line: #83877d;
+  --reg-accent: #f8b354;
+  --reg-on-accent: #251e14;
+  --reg-wash: #373a30;
+  --reg-radius: 5px;
+}

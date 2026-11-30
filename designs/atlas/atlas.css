@@ -885,3 +885,14 @@ footer a:last-child {
     transition: gap 0.15s ease;
   }
 }
+#registration {
+  --reg-heading-font: var(--serif);
+  --reg-paper: #faf5e5;
+  --reg-ink: #2d3c2b;
+  --reg-muted: #59634f;
+  --reg-line: #939e86;
+  --reg-accent: #324d38;
+  --reg-on-accent: #fffced;
+  --reg-wash: #e5ead6;
+  --reg-radius: 6px;
+}

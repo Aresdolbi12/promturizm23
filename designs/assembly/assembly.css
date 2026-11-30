@@ -182,3 +182,14 @@ h1,h2,h3,h4,p { margin: 0; }
 @media(prefers-reduced-motion: reduce) {
   *,*::before,*::after { transition:none !important; }
 }
+#registration {
+  --reg-heading-font: var(--display);
+  --reg-paper: #fff2ad;
+  --reg-ink: #242b20;
+  --reg-muted: #55563b;
+  --reg-line: #8b8961;
+  --reg-accent: #293f2e;
+  --reg-on-accent: #fff5c6;
+  --reg-wash: #ecdd88;
+  --reg-radius: 3px;
+}

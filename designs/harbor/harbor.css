@@ -156,3 +156,14 @@ footer > a { flex:none; }
 @media (prefers-reduced-motion:reduce) {
   :root { scroll-behavior:auto; }
 }
+#registration {
+  --reg-heading-font: Prata, Georgia, serif;
+  --reg-paper: #f9fcfa;
+  --reg-ink: #102e3e;
+  --reg-muted: #425f69;
+  --reg-line: #859da3;
+  --reg-accent: #123e51;
+  --reg-on-accent: #ffffff;
+  --reg-wash: #e5f1f1;
+  --reg-radius: 14px;
+}

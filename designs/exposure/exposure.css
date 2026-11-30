@@ -138,3 +138,14 @@ h1, h2, h3, h4, p, figure { margin: 0 }
   .ex-title-wrap h1 { font-size: 60px }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important } }
+#registration {
+  --reg-heading-font: var(--serif);
+  --reg-paper: #fcf7e9;
+  --reg-ink: #282a25;
+  --reg-muted: #5b5a50;
+  --reg-line: #9b9787;
+  --reg-accent: #2c3029;
+  --reg-on-accent: #fff9e6;
+  --reg-wash: #ece9d9;
+  --reg-radius: 4px;
+}

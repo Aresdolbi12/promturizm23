@@ -179,3 +179,15 @@ footer p { margin: .55rem 0 .25rem; }
     .wheel img { animation: print-in linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
   }
 }
+#registration {
+  --reg-heading-font: "Golos Text", system-ui, sans-serif;
+  --reg-font: "Golos Text", system-ui, sans-serif;
+  --reg-paper: #fff6ed;
+  --reg-ink: #2d211f;
+  --reg-muted: #68554e;
+  --reg-line: #ab8c7d;
+  --reg-accent: #703926;
+  --reg-on-accent: #fff7ee;
+  --reg-wash: #f5e2d4;
+  --reg-radius: 16px;
+}

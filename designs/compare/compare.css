@@ -680,3 +680,14 @@ button:focus-visible,
     flex-basis: 100%;
   }
 }
+#registration {
+  --reg-heading-font: var(--font);
+  --reg-paper: #fafbf7;
+  --reg-ink: #213541;
+  --reg-muted: #4d606a;
+  --reg-line: #8c9b9e;
+  --reg-accent: #244f6c;
+  --reg-on-accent: #ffffff;
+  --reg-wash: #e4ebec;
+  --reg-radius: 6px;
+}

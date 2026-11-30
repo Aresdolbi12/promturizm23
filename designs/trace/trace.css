@@ -128,3 +128,14 @@ a:hover { text-decoration-thickness:2px }
   .drawing-area {height:213px}
   .legend a {padding:.6rem .52rem}
 }
+#registration {
+  --reg-heading-font: var(--mono);
+  --reg-paper: #f8f3e8;
+  --reg-ink: #123451;
+  --reg-muted: #435b66;
+  --reg-line: #84979d;
+  --reg-accent: #163e59;
+  --reg-on-accent: #fffaf0;
+  --reg-wash: #dee8e7;
+  --reg-radius: 4px;
+}

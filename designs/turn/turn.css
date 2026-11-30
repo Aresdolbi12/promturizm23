@@ -57,3 +57,15 @@ footer{display:flex;justify-content:space-between;gap:1rem;padding:1.5rem var(--
 @media(prefers-reduced-motion:reduce){.model-views img{transition:none}}
 .rotation{position:absolute;inset:0;display:none;background-size:600% 400%;background-repeat:no-repeat}
 .turning .rotation{display:block}.model .turning img{visibility:hidden;opacity:0}
+#registration {
+  --reg-heading-font: Manrope, system-ui, sans-serif;
+  --reg-font: Manrope, system-ui, sans-serif;
+  --reg-paper: #f7f8eb;
+  --reg-ink: #192f22;
+  --reg-muted: #4a5c49;
+  --reg-line: #8a9c81;
+  --reg-accent: #164e34;
+  --reg-on-accent: #ffffff;
+  --reg-wash: #e3edcd;
+  --reg-radius: 18px;
+}

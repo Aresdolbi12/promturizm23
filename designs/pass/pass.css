@@ -150,3 +150,14 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
   .bb-item { display: flow-root !important; position: relative; height: auto; break-inside: avoid; }
   .bb-item > div { height: auto; min-height: 28rem; }
 }
+#registration {
+  --reg-heading-font: var(--display);
+  --reg-paper: #fff9e9;
+  --reg-ink: #28283b;
+  --reg-muted: #595967;
+  --reg-line: #9396a7;
+  --reg-accent: #393f72;
+  --reg-on-accent: #ffffff;
+  --reg-wash: #e9e7ef;
+  --reg-radius: 5px;
+}

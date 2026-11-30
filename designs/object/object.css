@@ -160,3 +160,15 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .oc-stage img { transition: none; }
 }
+#registration {
+  --reg-heading-font: Rubik, system-ui, sans-serif;
+  --reg-font: Rubik, system-ui, sans-serif;
+  --reg-paper: #203b38;
+  --reg-ink: #f6f6e8;
+  --reg-muted: #cee0d3;
+  --reg-line: #809e93;
+  --reg-accent: #c2ead4;
+  --reg-on-accent: #162f29;
+  --reg-wash: #2e4b45;
+  --reg-radius: 12px;
+}

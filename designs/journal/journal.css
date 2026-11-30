@@ -566,3 +566,14 @@ footer {
     font-size: 1.32rem;
   }
 }
+#registration {
+  --reg-heading-font: var(--serif);
+  --reg-paper: #fff9ed;
+  --reg-ink: #322823;
+  --reg-muted: #64544b;
+  --reg-line: #a39082;
+  --reg-accent: #833344;
+  --reg-on-accent: #ffffff;
+  --reg-wash: #efdfd5;
+  --reg-radius: 3px;
+}

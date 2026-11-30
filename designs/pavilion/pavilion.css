@@ -140,3 +140,14 @@ body.pav-last .pav-direction { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
 }
+#registration {
+  --reg-heading-font: var(--pav-type);
+  --reg-paper: #fcfaed;
+  --reg-ink: #253f3b;
+  --reg-muted: #52635c;
+  --reg-line: #98a79e;
+  --reg-accent: #234c44;
+  --reg-on-accent: #ffffff;
+  --reg-wash: #e3eee3;
+  --reg-radius: 13px;
+}
