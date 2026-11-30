@@ -254,7 +254,7 @@
 .reg-shell .reg-form-end { margin-top: 1.25rem; }
 .reg-shell .reg-delivery {
   max-width: 56ch; margin: .8rem 0 0; padding: .65rem .85rem;
-  border-inline-start: 3px solid #aa4333; color: var(--r-ink); background: var(--r-wash);
+  color: var(--r-ink); background: var(--r-wash);
   font-size: .91rem; line-height: 1.45;
 }
 .reg-shell .reg-text-action {
