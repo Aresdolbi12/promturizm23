@@ -43,6 +43,8 @@ a:focus-visible, summary:focus-visible, input:focus-visible, button:focus-visibl
 .ly-index nav { display:grid; border-top: 1px solid #955e5b; padding: .5rem 1rem .75rem; }
 .ly-index nav a { padding: .55rem 0; text-decoration:none; }
 .ly-index nav a:hover { text-decoration: underline; }
+.ly-cover-apply { position:absolute; z-index:3; right:clamp(1rem,3vw,3rem); bottom:1.15rem; display:inline-flex; align-items:center; min-height:44px; padding:.55rem 1rem; color:var(--wine-deep); background:var(--cream); font-weight:650; text-decoration:none; }
+.ly-cover-apply:hover { text-decoration:underline; text-underline-offset:.2em; }
 .ly-title-block { position: relative; z-index: 3; pointer-events: none; }
 .ly-title-block p { display:flex; align-items:baseline; gap:1.15rem; max-width:78%; font-size: clamp(.8rem,1.15vw,1.32rem); letter-spacing: .015em; margin-left: .3rem; }
 .ly-title-block p strong { font-weight:720; }

@@ -236,6 +236,28 @@
   outline: 2px solid var(--r-accent); outline-offset: 1px; border-color: var(--r-accent);
 }
 .reg-shell .reg-field input.reg-input[aria-invalid=true] { border-color: #b44530; }
+.reg-shell .reg-field:has(> input.reg-input) { position:relative; }
+.reg-shell .reg-field:has(> input.reg-input) > .reg-label {
+  position:absolute; z-index:1; top:1.04rem; left:.96rem; right:.75rem;
+  width:fit-content; max-width:calc(100% - 1.71rem); margin:0;
+  color:var(--r-muted); font-family:inherit; font-size:1rem;
+  font-weight:490; line-height:1.35; transform-origin:left top; cursor:text;
+}
+.reg-shell .reg-field:has(> input.reg-input) > input.reg-input {
+  height:3.55rem; padding:1.38rem .9rem .35rem; font-size:max(16px,1rem);
+  border:1px solid var(--r-line); border-radius:min(var(--r-radius),.7rem);
+  background:color-mix(in srgb,var(--r-paper) 94%,var(--r-accent));
+}
+.reg-shell .reg-field:has(> input.reg-input) > input.reg-input::placeholder { opacity:0; }
+.reg-shell .reg-field:has(> input.reg-input) > input.reg-input:focus::placeholder { opacity:.82; }
+.reg-shell .reg-field:has(> input.reg-input:focus, > input.reg-input:not(:placeholder-shown), > input.reg-input:autofill, > input.reg-input[aria-invalid="true"]) > .reg-label {
+  transform:translateY(-.65rem) scale(.765); font-weight:600;
+}
+.reg-shell .reg-field:has(> input.reg-input:focus) > input.reg-input { border-color:var(--r-accent); outline:2px solid var(--r-accent); outline-offset:-2px; }
+.reg-shell .reg-field:has(> input.reg-input[aria-invalid="true"]) > input.reg-input { border-color:#a53a27; }
+@media(prefers-reduced-motion:no-preference) {
+  .reg-shell .reg-field:has(> input.reg-input) > .reg-label { transition:transform 140ms ease-out; }
+}
 .reg-shell .reg-error { display: block; color: var(--r-ink); margin-top: .35rem; font-size: .84rem; line-height: 1.4; }
 .reg-shell .reg-error::before {
   content: "!"; display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; margin-right: .4em; border-radius: 100%;
@@ -263,6 +285,71 @@
 }
 .reg-shell .reg-result { display: flex; align-items: flex-start; gap: 1rem; }
 .reg-shell .reg-result-mark { flex: none; display: grid; place-items: center; width: 2.65rem; height: 2.65rem; border: 1px solid var(--r-accent); border-radius: 50%; color: var(--r-accent); font-size: 1.3rem; }
+
+/* The same registration state is used in the page and in the native top layer. */
+html:has(dialog.reg-dialog[open]) { overflow:hidden; scrollbar-gutter:stable; }
+dialog.reg-dialog {
+  --dialog-space:clamp(1rem,4vw,2rem);
+  --dialog-surface:var(--dialog-paper,#fffdf7); --dialog-text:var(--dialog-ink,#202b26);
+  position:fixed; inset:0; width:min(35rem,calc(100% - 2rem)); max-width:none;
+  height:fit-content; max-height:calc(100vh - 2rem); max-height:calc(100dvh - 2rem);
+  margin:auto; padding:0; border:0; border-radius:1.15rem; overflow:hidden;
+  color:var(--dialog-text); background:var(--dialog-surface); color-scheme:normal;
+  text-align:left; text-transform:none; letter-spacing:normal; line-height:1.45;
+  box-shadow:0 24px 80px #10231e42;
+}
+dialog.reg-dialog:not([open]) { display:none; }
+dialog.reg-dialog[open] { display:flex; flex-direction:column; }
+dialog.reg-dialog::backdrop { background:rgba(13,25,22,.58); }
+.reg-dialog .reg-dialog-head {
+  flex:none; display:flex; align-items:flex-start; justify-content:space-between; gap:1rem;
+  padding:1.45rem var(--dialog-space) .95rem;
+  background:var(--dialog-surface); color:var(--dialog-text);
+}
+.reg-dialog .reg-dialog-brand { margin:0 0 .45rem; color:var(--dialog-muted,#526057); font-family:inherit; font-size:.8rem; line-height:1.4; font-weight:650; }
+.reg-dialog .reg-dialog-head h2 { margin:0; font-family:inherit; font-size:clamp(1.7rem,5vw,2.4rem); line-height:1.08; font-weight:630; letter-spacing:-.045em; text-transform:none; }
+.reg-dialog .reg-dialog-close { flex:none; width:44px; height:44px; display:grid; place-items:center; padding:0; margin:-.15rem -.25rem 0 0; border:0; border-radius:50%; background:var(--dialog-wash,#e9efe9); color:var(--dialog-text); cursor:pointer; }
+.reg-dialog .reg-dialog-close:hover { background:color-mix(in srgb,var(--dialog-surface) 86%,var(--dialog-text)); }
+.reg-dialog .reg-dialog-close:focus-visible { outline:2px solid var(--dialog-text); outline-offset:2px; }
+.reg-dialog .reg-dialog-scroll { min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:0 var(--dialog-space) 1.5rem; }
+.reg-dialog .reg-shell {
+  --r-paper:var(--dialog-surface); --r-ink:var(--dialog-text); --r-muted:var(--dialog-muted,#526057);
+  --r-accent:var(--dialog-accent,#214c38); --r-on:var(--dialog-on,#fff);
+  --r-line:var(--dialog-line,#9aaba0); --r-wash:var(--dialog-wash,#e9efe9);
+  --r-radius:.65rem; --reg-font:inherit; width:100%; font-family:inherit;
+}
+.reg-dialog .reg-shell .reg-channel-list { display:grid; width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; margin:.25rem 0 1.3rem; padding:3px; border:0; border-radius:.8rem; background:var(--r-wash); }
+.reg-dialog .reg-shell .reg-channel { min-height:44px; border:0; border-radius:.6rem; font-family:inherit; }
+.reg-dialog .reg-shell .reg-frame { width:100%; border:0; border-radius:0; overflow:visible; }
+.reg-dialog .reg-shell .reg-panel-inner { padding:0; }
+.reg-dialog .reg-shell .reg-max-layout { grid-template-columns:minmax(0,1fr); gap:1rem; }
+.reg-dialog .reg-shell .reg-max-layout > * { grid-column:1; grid-row:auto; }
+.reg-dialog .reg-shell .reg-title { font-family:inherit; font-size:1.26rem; letter-spacing:-.025em; }
+.reg-dialog .reg-shell .reg-form-heading .reg-title { display:none; }
+.reg-dialog .reg-shell .reg-intro { margin:0 0 .8rem; font-size:.94rem; line-height:1.45; }
+.reg-dialog .reg-shell .reg-max-intro .reg-title { margin-bottom:.45rem; }
+.reg-dialog .reg-shell .reg-site-body { display:block; }
+.reg-dialog .reg-shell .reg-form { margin:.85rem 0 0; }
+.reg-dialog .reg-shell .reg-fields { display:grid; grid-template-columns:minmax(0,1fr); gap:.7rem; }
+.reg-dialog .reg-shell .reg-field { grid-column:1; }
+.reg-dialog .reg-shell .reg-primary { width:100%; justify-content:space-between; }
+.reg-dialog .reg-shell .reg-sample { justify-self:stretch; width:auto; }
+.reg-dialog .reg-shell .reg-sample-message { font-size:1.65rem; }
+.reg-dialog .reg-shell .reg-qr { justify-self:center; }
+.reg-dialog .reg-dialog-proof { border-top:1px solid var(--dialog-line,#9aaba0); margin:1.1rem 0 0; padding:.25rem 0 0; }
+.reg-dialog .reg-dialog-proof > summary { width:fit-content; min-height:44px; padding:.7rem 0; font-size:.91rem; cursor:pointer; }
+.reg-dialog .reg-dialog-proof .book-proof { margin:0; width:100%; max-width:none; }
+.reg-dialog .reg-dialog-proof .book-slip { color:var(--dialog-text); background:var(--dialog-surface); }
+.reg-dialog .reg-dialog-proof .book-proof-note { margin:.75rem 0 0; }
+.reg-dialog .reg-dialog-proof:has([data-book-proof][hidden]) { display:none; }
+@media (max-width:560px) {
+  dialog.reg-dialog { inset:auto 0 0; width:100%; max-height:calc(100vh - .55rem); max-height:calc(100dvh - max(.55rem,env(safe-area-inset-top))); border-radius:1.15rem 1.15rem 0 0; }
+  .reg-dialog .reg-dialog-scroll { padding-bottom:max(1.25rem,env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  dialog.reg-dialog[open] { animation:reg-dialog-in 180ms cubic-bezier(.16,.76,.22,1); }
+  @keyframes reg-dialog-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+}
 .reg-shell .reg-result h4 { margin: 0 0 .4rem; font-size: clamp(1.35rem, 3.4cqw, 2rem); line-height: 1.2; font-weight: 600; letter-spacing: -.045em; }
 .reg-shell .reg-result p { max-width: 48ch; margin: 0; color: var(--r-muted); font-size: .97rem; line-height: 1.5; }
 .reg-shell :is(a,button,summary,input):focus-visible { outline: 3px solid var(--r-accent); outline-offset: 3px; }

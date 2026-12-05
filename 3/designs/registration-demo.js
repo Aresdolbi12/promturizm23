@@ -65,7 +65,7 @@ function startDemo(host) {
     history.replaceChildren();
     for (const key of order) delete values[key];
     scene('done', 'Пробная заявка готова', 'Готово');
-    current.append(element('p', 'chatdemo-note', 'В рабочем чате бот ответит «Заявка на участие в форуме принята. Спасибо!». В этой демонстрации запись не создана.'),
+    current.append(element('p', 'chatdemo-note', 'В рабочем чате бот подтвердит получение данных и напомнит, что на одну почту оформляется одна заявка. Здесь показан пример диалога.'),
       button('Пройти ещё раз', 'chatdemo-secondary', () => startDemo(host)));
   }
 
