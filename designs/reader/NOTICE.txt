@@ -1,0 +1,25 @@
+Карта на развороте — материалы иллюстрированной карты
+
+taman.webp, rice.webp, grain.webp, port.webp, tea.webp и orchard.webp — авторские художественные миниатюры, созданные для настоящего проекта с помощью ImageGen и подготовленные как локальные WebP с прозрачностью. Они условно изображают характер занятий в окрестностях населённых пунктов. Это иллюстрации; расположение и внешность отдельных строений, судов или деревьев не документируют конкретное предприятие.
+
+Берега, региональная граница и река Кубань: общедоступные геоданные Natural Earth 1:10m, упрощённые для экрана.
+https://www.naturalearthdata.com/about/terms-of-use/
+Затенение рельефа: Mapzen Global Terrain Tiles / Tilezen, включая USGS SRTM и GMTED2010, NOAA ETOPO1 и Copernicus EU-DEM. Используются растр и проекция ранее подготовленного атласа.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+Места на карте приведены по населённым пунктам; это районная привязка мотива, не адрес экскурсии.
+Тамань, прибл. 36,72° в. д., 45,21° с. ш.: камышовая кровля, ремёсла этнографических усадеб и виноградарство полуострова.
+https://atamani.ru/about/
+https://vitrina.promkuban.ru/tourism/companies/ekskursiya-v-mir-vinodeliya-ot-sazhentsa-do-butylki-
+Полтавская, прибл. 38,22° в. д., 45,34° с. ш.: рисоводство Красноармейского района.
+https://www.krasnarm.ru/about/strukturnye-podrazdeleniya/selskoe-khozyaystvo/
+Тихорецк, прибл. 40,12° в. д., 45,85° с. ш.: переработка зерна в муку.
+https://khpt.ru/
+Новороссийск, прибл. 37,80° в. д., 44,72° с. ш.: гражданский грузовой порт Цемесской бухты.
+https://www.rosmorport.ru/filials/nvr_seaports/
+Станица Вознесенская, прибл. 41,03° в. д., 44,55° с. ш.: яблони и груши в хозяйствах Лабинского района.
+https://ecodyatloff.ru/
+Измайловка, прибл. 39,88° в. д., 43,62° с. ш.: чайные плантации в Мацестинской долине, сбор верхушек побегов.
+https://www.matsestatea.ru/excursions/
+https://www.matsestatea.ru/news/the-austrians-get-acquainted-with-the-technology-of-production-of-the-russian-tea/
