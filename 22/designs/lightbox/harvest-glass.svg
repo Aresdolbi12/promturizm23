@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="195" viewBox="0 0 480 195" fill="none">
+  <defs>
+    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#705e43" opacity=".38"/></pattern>
+    <pattern id="engrave" width="4" height="6" patternUnits="userSpaceOnUse"><path d="M1 0v6" stroke="#f7dfaa" stroke-width=".7"/></pattern>
+    <clipPath id="frame"><path d="M1 1h478v193H1z"/></clipPath>
+    <g id="ear" fill="#312e23" stroke="#312e23" stroke-linejoin="round">
+      <path d="M0 0C2-50 13-84 23-111" fill="none" stroke-width="2.6"/>
+      <path d="M6-41C-2-44-8-56-9-66c8 2 14 10 16 21 3-10 10-17 19-21-3 13-11 20-20 25Zm5-20C3-66-1-77-1-85c7 3 12 11 13 19 3-9 10-15 17-17-2 10-9 17-18 22Zm6-21c-6-4-10-14-10-22 6 4 10 9 11 16 2-7 7-11 15-15-3 9-9 16-16 21Zm3-16c-2-12 2-22 8-29 1 11-2 20-8 29Z"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path d="M0 0h480v195H0z" fill="#d2bd8e"/>
+    <circle cx="345" cy="79" r="95" fill="#f3d683"/>
+    <circle cx="345" cy="79" r="95" fill="url(#engrave)"/>
+    <path d="M0 126c47-17 97-25 173-26 60-1 135-16 176-31 50-17 92-10 131-1v127H0z" fill="#9a9975"/>
+    <path d="M0 165c132-24 214-34 288-57 71-22 115-27 192-21v108H0z" fill="#656d55"/>
+    <g stroke="#c1b786" stroke-width="1.4">
+      <path d="M137 196c42-30 90-52 151-76m-112 78c28-27 68-53 121-77m-68 75c21-25 45-47 75-67m-38 70c10-21 25-42 45-62m-15 63c5-18 12-36 23-52"/>
+    </g>
+    <path d="M305 195c35-21 56-43 92-60 24-11 51-18 83-19v79z" fill="#363e34"/>
+    <g stroke="#8c9877" stroke-width="1.3"><path d="M346 195c33-26 79-55 134-62m-110 63c38-28 63-39 110-49m-75 50c26-20 48-31 75-37"/></g>
+    <g>
+      <use href="#ear" transform="translate(52 199) rotate(-17) scale(1.09)"/>
+      <use href="#ear" transform="translate(58 199) rotate(-5) scale(1.30)"/>
+      <use href="#ear" transform="translate(62 195) rotate(13) scale(1.14)"/>
+      <use href="#ear" transform="translate(95 197) rotate(24) scale(.93)"/>
+      <path d="M45 197c-15-35-32-53-57-67 3 12 18 42 57 67Zm18 0c9-28 25-50 46-65-5 24-20 49-46 65Z" fill="#312e23"/>
+    </g>
+    <path d="M0 0h480v195H0z" fill="url(#grain)"/>
+  </g>
+  <path d="M.8.8h478.4v193.4H.8z" stroke="#6b654e" stroke-width="1.6"/>
+</svg>
