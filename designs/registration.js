@@ -277,7 +277,7 @@ function enhanceForm(form) {
   }
 
   function showResult(message, focus = true) {
-    if (message) result.querySelector('p').textContent = message;
+    if (message) result.querySelector('h4').textContent = message;
     form.hidden = true;
     section.querySelector('.reg-form-heading').hidden = true;
     result.hidden = false;
