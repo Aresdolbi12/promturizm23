@@ -2,6 +2,9 @@ const modalStateKey = 'forumRegistrationDialog';
 
 function enhanceChannels(root) {
   const list = root.querySelector('.reg-channel-list');
+  if (!list) return (hash, navigate) => {
+    if (navigate && hash === '#registration-site') root.scrollIntoView({ block: 'start', inline: 'nearest' });
+  };
   const tabs = [...list.querySelectorAll('.reg-channel')];
   const panels = [...root.querySelectorAll('[data-reg-panel]')];
 
@@ -64,9 +67,9 @@ function enhanceChannels(root) {
   return show;
 }
 
-const registrationHashes = new Set(['#registration', '#registration-site', '#registration-max', '#max-dialog']);
-
 function enhanceDialog(root, show) {
+  const registrationHashes = new Set(['#registration']);
+  for (const section of root.querySelectorAll('[data-reg-panel], [data-max-demo]')) registrationHashes.add('#' + section.id);
   if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) {
     window.addEventListener('hashchange', () => show(location.hash, true));
     show(location.hash, true);
@@ -172,17 +175,17 @@ function enhanceDialog(root, show) {
         show(link.hash, false);
         root.querySelector('[aria-selected="true"]')?.focus({preventScroll:true});
         content.scrollTop = 0;
-      } else if (dialog.open && link.hash === '#program') {
-        const program = document.getElementById('program');
-        if (!program) return;
+      } else if (dialog.open && ['#program', '#contacts'].includes(link.hash)) {
+        const destination = document.getElementById(link.hash.slice(1));
+        if (!destination) return;
         event.preventDefault();
         event.stopPropagation();
         const state = {...history.state}; delete state[modalStateKey];
         history.replaceState(state, '', link.hash);
         close(false);
         history.scrollRestoration = scrollRestoration;
-        if (!program.hasAttribute('tabindex')) program.tabIndex = -1;
-        program.focus({preventScroll:true}); program.scrollIntoView();
+        if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
+        destination.focus({preventScroll:true}); destination.scrollIntoView();
       }
       return;
     }
