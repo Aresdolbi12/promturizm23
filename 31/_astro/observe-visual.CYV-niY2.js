@@ -1,0 +1,1 @@
+function e(e){e&&`IntersectionObserver`in window&&new IntersectionObserver(([t])=>{e.toggleAttribute(`data-in-view`,t.isIntersecting),t.isIntersecting&&e.setAttribute(`data-arrived`,``)}).observe(e)}export{e as t};
