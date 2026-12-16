@@ -1,0 +1,12 @@
+Medeo 1.1.0, студия DNF. Релиз от 10 ноября 2026 года.
+https://github.com/DNFDEVS/medeo-font/releases/tag/v1.1.0
+Образцы семейства и описание на русском: https://plecido.com/font/ru/
+
+Исходные файлы в теге v1.1.0:
+fonts/MedeoSans/webfonts/MedeoSansVariable.woff2
+fonts/MedeoMono/webfonts/MedeoMonoVariable.woff2
+fonts/MedeoPixel/webfonts/MedeoPixelVariable.woff
+OFL.txt
+
+Копии побайтно совпадают с файлами релиза. Условия SIL Open Font
+License 1.1 и уведомления правообладателей приведены в OFL.txt.

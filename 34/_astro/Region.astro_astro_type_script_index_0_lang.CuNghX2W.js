@@ -1,0 +1,1 @@
+import{t as e}from"./observe-visual.CYV-niY2.js";document.querySelectorAll(`.v31-region-cloud`).forEach(e);

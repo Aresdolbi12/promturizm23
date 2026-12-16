@@ -1,0 +1,1247 @@
+<!doctype html><html lang="ru"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Схема площадки · ПромТуризмЮга · Red Point</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e9eee6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<script>document.documentElement.classList.add(window.self === window.top ? 'standalone' : 'embedded')</script>
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;--medeo-sans:"Medeo Sans",system-ui,sans-serif;background:#fbf8f0}
+    #plan {
+  --plan-pine: #004c3c;
+  --plan-paper: #fffdf7;
+  --plan-pin: #f1bd42;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+#plan #scheme { font-family: var(--medeo-sans, "Medeo Sans", sans-serif); }
+#plan :is(.spot, .part, [data-open]) { cursor: pointer; outline: none; }
+#plan :is(.spot .tap, [data-open]) { pointer-events: all; }
+#plan .pin .disc { stroke-width: 3.4; }
+#plan .spot.mild { opacity: .7; }
+#plan .spot.active .area,
+#plan .part.active .area { fill: var(--plan-pine); }
+#plan .spot.active:is([data-zone="1"], [data-zone="10"]) .area { fill: #f4d687; }
+#plan .spot.active .disc {
+  fill: var(--plan-pine);
+  stroke: var(--plan-paper);
+  stroke-width: 4.7;
+}
+#plan .spot.active > text { fill: var(--plan-pine); }
+#plan .spot.active .leader { stroke: var(--plan-pine); stroke-width: 3.6; }
+#plan .spot.active .pin text,
+#plan .part.active .partText { fill: var(--plan-paper); }
+#plan .part.dim .area { fill: #e6eadb; }
+#plan .part.dim text { fill: #496052; }
+#plan #hall .spot.active .disc { fill: var(--plan-pin); stroke-width: 3.5; }
+#plan #hall .spot.active .pin text { fill: #12392e; }
+#plan #hall .spot.mild { opacity: .38; }
+
+/* The hall is divided into three parts. Events 6 and 9 use parts 1 and 2 together. */
+#plan .mergeOn .merge { display: inline; }
+#plan .mergeOn :is(.seam-1, [data-zone="7"]) { visibility: hidden; }
+#plan .mergeOn :is(.merged-6, .merged-9) { display: none; }
+#plan .mergeOn.ev6 .merged-6,
+#plan .mergeOn.ev9 .merged-9,
+#plan .onlyBoth :is(.merged-6, .merged-9) { display: inline; }
+#plan .onlyBoth .merged-6 { transform: translateX(-29px); }
+#plan .onlyBoth .merged-9 { transform: translateX(29px); }
+#plan .mergeOn :is(.bracket, .callLine) { stroke: #9e640b; }
+#plan .mergeOn .callBox { stroke: var(--plan-pine); stroke-width: 3; }
+#plan .focused #combined,
+#plan .focused .bracket,
+#plan .focused #hall .spot.mild { display: none; }
+#plan .focused.only5 #hall .spot[data-zone="5"] { transform: translateX(25px); }
+#plan .focused.only8 #hall .spot[data-zone="8"] { transform: translateX(-25px); }
+#plan .focused .part.dim:not([data-hall="2"]) text { transform: translateY(22px); }
+#plan .focused.mergeOn .bracket { display: inline; }
+#plan .inset #combined,
+#plan .inset .bracket { visibility: hidden; }
+#plan .inset.mergeOn .bracket { visibility: visible; }
+
+#plan .spot:focus-visible .disc,
+#plan #hall .spot:focus-visible .disc,
+#plan .part:focus-visible .area,
+#plan [data-open]:focus-visible .disc { stroke: #7d4611; stroke-width: 6; }
+#plan .part.active:focus-visible .area,
+#plan #hall .spot.active:focus-visible .disc,
+#plan .merge [data-open]:focus-visible .disc { stroke: #ffe599; }
+@media (prefers-reduced-motion: no-preference) {
+  #plan :is(.spot, .part, .area, .pin .disc, .pin text, .partText, .callBox, .bracket, .callLine) {
+    transition: fill .17s, opacity .17s, stroke .17s;
+  }
+}
+@media (max-width: 760px) {
+  #plan .spot .tap { stroke: transparent; stroke-width: 12; }
+  #plan .structure text { font-weight: 655; }
+  #plan .spot .pin { transform: scale(1.13); }
+  #plan #hall .spot .pin { transform: scale(1.09); }
+  #plan .pin text { font-weight: 765; }
+  #plan .partText { font-size: 25px; }
+  #plan .spot > text { font-weight: 710; }
+  #plan .spot .leader { stroke-width: 3; }
+  #plan .spot .disc { stroke-width: 4; }
+}
+
+/* Keep the date, address and floor plan together when arriving from the menu. */
+.v32-content .v27-venue { padding-top: clamp(3rem, 5vw, 5.5rem); }
+.v32-content .v27-venue-sheet {
+  margin-block: clamp(1.5rem, 2.5vw, 2.5rem) 1rem;
+  grid-template-columns: auto 1fr;
+  border-radius: .9rem;
+  overflow: hidden;
+}
+.v32-content .v27-calendar {
+  padding: 1.25rem clamp(1.4rem, 2.3vw, 2.4rem);
+  flex-direction: row;
+  align-items: center;
+  gap: .85rem;
+}
+.v32-content .v27-calendar strong { font-size: clamp(3rem, 5vw, 5rem); }
+.v32-content .v27-calendar span { font-size: clamp(1.05rem, 1.45vw, 1.45rem); max-width: 7ch; line-height: 1.1; }
+.v32-content .v27-address {
+  padding: 1.3rem clamp(1.25rem, 2.5vw, 2.5rem);
+  display: flex;
+  gap: .4rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.v32-content .v27-address h3 { font-size: clamp(1.85rem, 2.6vw, 2.7rem); }
+.v32-content .v27-address h3 small { font-size: 1rem; margin-bottom: .28rem; }
+.v32-content .v27-address :is(a, address) { margin: 0; }
+.v32-content .v27-address a { gap: .6rem; }
+
+.venue-map {
+  --map-ink: #12392e;
+  --map-green: #004c3c;
+  --map-dim: #456453;
+  --map-rule: #cbd4c1;
+  --map-gold: #f1bd42;
+  --map-bg: #fbf8f0;
+  --map-pad: clamp(1.1rem, 1.9vw, 1.85rem);
+  color: var(--map-ink);
+  font: 475 1rem/1.35 var(--medeo-sans);
+}
+.venue-map :is(h3, h4, p) { margin: 0; }
+.venue-map button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  touch-action: manipulation;
+}
+.venue-map [hidden] { display: none !important; }
+.venue-map button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.map-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--map-bg);
+  border-radius: .95rem;
+  overflow: hidden;
+}
+.map-head {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: 1.15rem var(--map-pad);
+  background: var(--map-green);
+  color: #fffcf0;
+}
+.map-heading { margin-right: auto; min-width: 0; }
+.map-search, .map-directory { min-width: 0; }
+.map-heading h3 { font-size: clamp(1.4rem, 2vw, 2.1rem); line-height: 1.12; font-weight: 590; letter-spacing: -.015em; }
+.map-heading p { color: #d3e1cf; font-size: .95rem; margin-top: .25rem; }
+.venue-map:not(.map-page) .map-heading p { display: none; }
+.map-search {
+  background: #fffcf2;
+  color: var(--map-ink);
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding-inline: .95rem .6rem;
+  border-radius: .65rem;
+  width: clamp(16rem, 25vw, 22rem);
+}
+.map-search:focus-within { outline: 3px solid var(--map-gold); outline-offset: 2px; }
+.map-search input {
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  height: 2.85rem;
+  border: none;
+  padding: 0;
+  outline: none;
+  color: inherit;
+  font: 475 1rem var(--medeo-sans);
+}
+.map-search input::placeholder { color: var(--map-dim); }
+.venue-map button svg, .map-search svg {
+  width: 1.3rem; height: 1.3rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.venue-map .map-icon { width: 2.85rem; height: 2.85rem; border: 1px solid #ffffff63; border-radius: .65rem; }
+.map-body {
+  display: grid;
+  grid-template-columns: clamp(20.5rem, 29vw, 27rem) minmax(0,1fr);
+  grid-template-areas: 'legend board';
+  border: 1px solid var(--map-rule);
+  border-top: 0;
+  border-radius: 0 0 .95rem .95rem;
+  overflow: hidden;
+}
+.map-directory {
+  grid-area: legend;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #f1efdf;
+  border-inline-end: 1px solid var(--map-rule);
+  padding: .8rem 0 0;
+}
+.map-filters {
+  display: flex;
+  padding: 0 var(--map-pad);
+  gap: 1.1rem;
+}
+.map-filters button { min-height: 2.75rem; border-bottom: 2px solid transparent; color: var(--map-dim); font-weight: 560; }
+.map-filters [aria-pressed=true] { border-color: var(--map-green); color: var(--map-green); }
+.map-list { overflow: auto; scrollbar-color: #9faa97 transparent; scrollbar-width: thin; padding: 0 var(--map-pad) 1rem; }
+.map-list [data-group] h4 { font-size: 1.15rem; font-weight: 635; margin-top: 1rem; margin-bottom: .4rem; }
+.map-list .map-row {
+  display: grid;
+  width: 100%;
+  min-height: 2.75rem;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: .8rem;
+  border-top: 1px solid var(--map-rule);
+  padding: .42rem 0;
+  font-size: clamp(.97rem, 1.12vw, 1.1rem);
+  line-height: 1.22;
+  font-weight: 555;
+}
+.map-number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  font-size: .94rem;
+  font-weight: 620;
+  background: var(--map-gold);
+}
+.map-row svg { color: var(--map-dim); }
+.map-time { display: block; color: var(--map-dim); font-size: .9rem; font-weight: 460; margin-top: .18rem; font-variant-numeric: tabular-nums; }
+.map-row:is([aria-pressed=true], :focus-visible) .map-number { color: white; background: var(--map-green); }
+.map-list .map-compare { min-height: 2.75rem; font-weight: 545; color: var(--map-green); text-decoration: underline; text-underline-offset: .22em; }
+.map-detail [data-return] { min-height: 2.75rem; gap: .55rem; font-weight: 570; }
+.map-selection { padding: .9rem 0 1.4rem; border-bottom: 1px solid #99ae96; }
+.map-where { color: var(--map-dim); font-size: 1rem; font-weight: 555; }
+.map-selection h4 { font-size: clamp(1.5rem, 2vw, 2rem); font-weight: 635; line-height: 1.15; margin: .35rem 0 .65rem; }
+.map-selection p, .map-empty { line-height: 1.45; }
+.map-empty { padding-block: 1.2rem; }
+.map-board {
+  grid-area: board;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 0;
+}
+.map-scene {
+  position: absolute;
+  inset: .65rem 1.5rem;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.map-scene.is-zoomed, .map-dialog .map-scene { touch-action: none; cursor: grab; }
+.map-scene.drag { cursor: grabbing; }
+.map-zoom {
+  position: absolute; right: 1rem; bottom: 1rem; display: grid;
+  background: #fffdf7;
+  border-radius: .7rem;
+  border: 1px solid var(--map-rule);
+}
+.map-zoom .map-icon { border: 0; }
+.map-zoom .map-icon:disabled { opacity: .43; cursor: default; }
+.map-zoom .map-icon + .map-icon { border-top: 1px solid var(--map-rule); border-radius: 0; }
+@media (hover:hover) {
+  .map-row:hover .map-number, .map-zoom button:not(:disabled):hover { background: var(--map-green); color: white; }
+  .map-head button:hover { background: #ffffff29; }
+  .map-filters button:hover { color: #002f24; border-color: #92ae93; }
+}
+.venue-map:not(.map-page) > .map-shell { height: clamp(49rem, 50vw + 5rem, 50.5rem); }
+.map-page > .map-shell { height: 100vh; height: 100dvh; min-height: 25rem; border-radius: 0; }
+.map-page .map-body, .map-dialog .map-body { border: 0; border-radius: 0; }
+.map-dialog {
+  position: fixed; inset: 0;
+  margin: 0;
+  width: 100%; max-width: none; height: 100%; max-height: none;
+  padding: 0; border: 0;
+  background: var(--map-bg); color: inherit;
+  font: inherit;
+}
+.map-dialog .map-shell { height: 100%; border-radius: 0; }
+.map-dialog::backdrop { background: #102d29; }
+html:has(.map-dialog[open]) { overflow: hidden; }
+.map-dialog [data-expand] svg:first-child, .venue-map > .map-shell [data-expand] svg:last-child { display: none; }
+.venue-map:not(.is-ready) :is(.map-search, .map-filters, .map-icon, .map-zoom, .map-compare, .map-row svg) { display:none; }
+.venue-map:not(.is-ready) .map-row { cursor: default; }
+.venue-map:has(.map-dialog[open]):not(.map-page) { min-height: var(--inline-height); }
+@media (max-width: 60rem) {
+  .v32-content .v27-address { gap: .3rem 1rem; }
+  .map-body { grid-template-columns: 19rem minmax(0,1fr); }
+  .map-scene { inset: .5rem; }
+  .map-zoom { bottom: .7rem; right: .7rem; }
+}
+@media (max-width: 53rem) and (orientation:portrait), (max-width: 44rem) {
+  .v32-content .v27-venue-sheet { grid-template-columns: 1fr; }
+  .v32-content .v27-calendar { padding: .95rem 1.25rem; justify-content: flex-start; }
+  .v32-content .v27-calendar span { max-width: none; font-size: 1.23rem; }
+  .v32-content .v27-address { display: grid; padding: 1rem 1.25rem; border-inline: 0; border-top: 2px dashed #7b7259; }
+  .map-head { flex-wrap: wrap; gap: .45rem; padding: .8rem; }
+  .map-heading { flex: 1; }
+  .map-heading h3 { font-size: 1.23rem; }
+  .map-heading p { font-size: .85rem; }
+  .map-search { order: 2; width: 100%; }
+  .map-body {
+    grid-template-columns: 100%;
+    grid-template-areas: 'board' 'legend';
+    grid-template-rows: min(94vw, 32rem) minmax(0,1fr);
+  }
+  .venue-map:not(.map-page) > .map-shell { height: auto; }
+  .map-dialog .map-body, .map-page > .map-shell .map-body { grid-template-rows: min(46dvh, 97vw) minmax(0,1fr); }
+  .map-directory { border-inline: 0; border-top: 1px solid var(--map-rule); padding-top: .65rem; }
+  .map-filters { gap: 1rem; }
+  .map-list [data-group] h4 { margin-top: 1rem; }
+  .map-zoom { right: .45rem; bottom: .45rem; }
+  .map-zoom .map-icon { width: 2.6rem; height: 2.6rem; }
+  .map-scene { inset: 0; }
+  .map-selection { padding: .3rem 0 .75rem; }
+  .map-selection h4 { font-size: 1.32rem; margin: .15rem 0 .3rem; }
+}
+@media (max-width: 22.5rem) {
+  .map-head { padding: .65rem; }
+  .map-heading h3 { font-size: 1.08rem; }
+  .map-filters { gap: .75rem; }
+  .map-list, .map-filters { padding-inline: .75rem; }
+}
+@media (orientation: landscape) and (max-height: 32rem) and (min-width: 35rem) {
+  .venue-map:not(.map-page) > .map-shell { height: clamp(20rem, 95dvh, 30rem); }
+  .venue-map .map-shell .map-body { grid-template-areas: 'legend board'; grid-template-columns: 15rem 1fr; grid-template-rows: 100%; }
+  .map-head { flex-wrap: nowrap; padding: .5rem .85rem; }
+  .map-heading p { display: none; }
+  .map-search { width: 13rem; }
+  .map-filters { gap: .5rem; }
+  .map-filters, .map-list { padding-inline: .75rem; }
+}
+@media print {
+  body.print-plan { background: white; margin: 0; }
+  body.print-plan > :not(.venue-map) { display: none !important; }
+  .print-plan > .venue-map .map-shell { width: 100%; height: auto; min-height: 0; border-radius: 0; print-color-adjust: exact; }
+  .print-plan .map-body { grid-template-columns: 34% auto; grid-template-areas: 'legend board'; grid-template-rows: 162mm; }
+  .print-plan .map-directory { padding-top: 0; }
+  .print-plan .map-head { padding: .75rem 1.25rem; }
+  .print-plan .map-heading p { display: block; }
+  .print-plan .map-list { padding: 0 1rem; }
+  .print-plan .map-list [data-group] h4 { font-size: 1rem; margin: .75rem 0 .25rem; }
+  .print-plan .map-row { font-size: .875rem; min-height: 2.15rem; padding: .26rem 0; }
+  .print-plan .map-time { font-size: .8rem; }
+  @page { size: A4 landscape; margin: 9mm; }
+}
+
+    @media screen {
+    #venue-plan [data-print],#venue-plan [data-expand]{display:none}
+    body {
+  --medeo-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --green: #075646;
+  --shade: 0 2px 6px #19392f09, 0 10px 32px #1e443622;
+  --glass: rgb(255 255 253 / 91%);
+  --edge: 1px solid #ffffffcf;
+  overflow: hidden;
+}
+.venue-map { color: #162e26; font-weight: 450; --map-dim: #52635c; --map-rule: #dce2dc; --map-gold: #ffce63; }
+#venue-plan .map-shell { display: block; height: 100dvh; min-height: 0; position: relative; }
+.map-body { display: block; position: absolute; inset: 0; background: #e9eee6; }
+.map-board { height: 100%; margin-left: calc(clamp(20rem,31vw,25rem) + 1.5rem); }
+.map-scene { inset: 1.25rem 3.75rem 1.25rem .25rem; }
+#plan { --plan-pin:#ffc756; --plan-pine:#075646; }
+#plan .structure > path:first-child { fill: #fffef9; }
+#plan .disc { fill: var(--plan-pin); }
+.finder {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  width: clamp(20rem,31vw,25rem);
+  inset: 1rem auto 1rem 1rem;
+  z-index: 2;
+  background: var(--glass);
+  backdrop-filter: blur(26px) saturate(135%);
+  -webkit-backdrop-filter: blur(26px) saturate(135%);
+  border: var(--edge);
+  border-radius: 1.625rem;
+  box-shadow: var(--shade);
+  overflow: hidden;
+}
+.map-head { background: transparent; padding: 1.35rem 1.25rem 0; flex-wrap: wrap; gap: .95rem; color: inherit; }
+.map-heading h3 { font: 680 1.55rem/1.14 var(--medeo-sans); letter-spacing: -.033em; }
+.map-heading p { font: 470 .84rem/1.38 var(--medeo-sans); color: var(--map-dim); margin-top: .3rem; }
+.map-search {
+  flex-basis: 100%; padding-inline: .85rem;
+  background: #e8eee9; border-radius: .92rem;
+}
+.map-search input { font: 445 1rem/1.2 var(--medeo-sans); height: 2.8rem; }
+.map-search:focus-within { outline: 2px solid #22735f; outline-offset: 0; background: white; }
+.map-directory { padding: .8rem 0 0; flex: 1; background: transparent; border: 0; }
+.map-filters {
+  padding: .2rem; background: #e6ece7; justify-content: stretch;
+  gap: 0; margin: 0 1.25rem .75rem; border-radius: .95rem;
+}
+.map-filters button { flex: 1; font: 570 .86rem/1.2 var(--medeo-sans); color: #40564c; min-height: 2.4rem; border: 0; border-radius: .75rem; }
+.map-filters button:last-child { flex:1.55; }
+.map-filters [aria-pressed=true] { color: var(--green); background: white; box-shadow: 0 1px 5px #18382921; }
+.map-list {
+  padding: 0 1.25rem 1.5rem;
+  overscroll-behavior-y: contain;
+  mask-image: linear-gradient(transparent, black .48rem, black calc(100% - .8rem), transparent);
+}
+.map-list [data-group] h4 { margin: .7rem 0 .45rem; color: #52675d; font: 590 .85rem/1.25 var(--medeo-sans); letter-spacing: .01em; }
+.map-list [data-group]+[data-group] h4 { margin-top: 1.25rem; }
+.map-list .map-row {
+  min-height: 3rem;
+  font: 540 1rem/1.25 var(--medeo-sans);
+  position: relative;
+  border: 0;
+  border-radius: .75rem;
+  padding: .6rem 0;
+  gap: .75rem;
+}
+.map-row + .map-row::before {
+  content: ""; height: 1px; background: var(--map-rule);
+  position:absolute; inset: 0 .15rem auto 2.7rem;
+}
+.map-number { height: 2rem; width: 2rem; font-size: .88rem; background:#e2eee7; color:var(--green); }
+[data-group=events] .map-number { background: #ffedc5; color: #674307; }
+.map-time { font-size: .86rem; font-weight: 470; margin-top: .22rem; }
+.map-row svg { width: 1.1rem !important; color: #687b72; }
+.map-selection { padding: .75rem 0 1rem; border-color: var(--map-rule); }
+.map-selection h4 { font-size: 1.35rem; letter-spacing: -.025em; }
+.map-selection p { font-size: .98rem; line-height: 1.45; color: #41574e; }
+.map-where { color: var(--green); font-size:.94rem; font-weight: 630; }
+.map-detail [data-return] { color: var(--green); }
+.map-zoom {
+  top: 50%; right: 1rem; bottom: auto; transform: translateY(-50%);
+  box-shadow: var(--shade);
+  background: var(--glass); backdrop-filter: blur(20px);
+  border: var(--edge); border-radius: 1rem; overflow: hidden;
+}
+.map-zoom .map-icon { width: 2.8rem; height: 2.8rem; }
+.venue-map .grip { display: none; }
+.venue-map button { -webkit-tap-highlight-color: transparent; transition: transform .16s ease-out, background-color .18s ease; }
+.venue-map button:active { transform: scale(.967); background: #166c5014; transition-duration: 70ms; }
+@media (hover:hover) {
+  .map-list .map-row:hover { background:#e6efe7; }
+}
+@media (max-width: 47rem) {
+  .map-board { margin:0; }
+  .map-scene { inset: .45rem 0 0; touch-action: none; }
+  .map-zoom { top: .7rem; right: .7rem; transform: none; display:flex; border-radius: 1.08rem; }
+  .map-zoom .map-icon + .map-icon { border:0; border-inline-start: 1px solid var(--map-rule); }
+  .map-zoom .map-icon { width: 2.8rem; height: 2.8rem; }
+  .finder {
+    inset: 0 0 auto; border-radius: 1.7rem 1.7rem 0 0;
+    width: 100%; height: 100dvh; box-shadow: 0 -6px 26px #123c2d1f;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .map-head { gap: .75rem; padding: 0 1rem; }
+  .map-heading { pointer-events:none; }
+  .map-heading h3 { font-size: 1.3rem; line-height:1.1; }
+  .map-heading p { font-size:.83rem; margin-top: .18rem; }
+  .map-filters { margin-inline:1rem; margin-bottom:.3rem; }
+  .map-filters button { min-height: 2.75rem; }
+  .map-list { padding-inline: 1rem; }
+  .venue-map .grip { display:flex; min-height: 2rem; width: 100%; flex:none; cursor: grab; touch-action:none; }
+  .grip::before { content:''; width:2.6rem; height:.31rem; background:#9bada3; border-radius: 1rem; }
+  .grip:active::before { background:#365e51; }
+  .map-head { touch-action:none; user-select:none; }
+  .map-head input { touch-action: manipulation; user-select: text; }
+  .finder[data-selected] .map-search { display:none; }
+  .finder[data-selected] .map-directory { padding-top: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .venue-map button, #plan * { transition: none; }
+  .venue-map button:active { transform:none; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body { --glass: #fff; --edge: 1px solid #6b8378; }
+}
+
+    }
+
+.plan-nav { display:none; }
+@media screen {
+  body { --nav-height:0px; }
+  .standalone body { --nav-height:calc(3.25rem + env(safe-area-inset-top)); }
+  .standalone .plan-nav {
+    display:flex; align-items:center; justify-content:space-between;
+    height:var(--nav-height); padding:env(safe-area-inset-top) clamp(.6rem,2vw,2rem) 0;
+    font:600 .92rem/1.2 var(--medeo-sans); background:#fff; color:#075646;
+    border-bottom:1px solid #dfe6de;
+  }
+  .plan-nav strong { position:absolute; left:50%; transform:translateX(-50%); font-size:1.04rem; letter-spacing:-.025em; color:#162e26; }
+  .plan-nav :is(a,button) {
+    display:inline-flex; align-items:center; gap:.45rem; color:inherit; font:inherit; background:none;
+    padding:0 .6rem; border:0; border-radius:.85rem; min-height:2.75rem;
+    cursor:pointer; touch-action:manipulation; text-decoration:none;
+  }
+  .plan-nav :is(a,button):focus-visible { outline:2px solid currentColor; }
+  .plan-nav svg { width:1.25rem; height:1.25rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  #venue-plan .map-shell { height:calc(100vh - var(--nav-height)); height:calc(100dvh - var(--nav-height)); }
+  .map-zoom .map-icon { border-radius:0; }
+  .map-number { flex:none; }
+  .map-head { touch-action:auto; }
+  .map-directory { min-height:0; }
+  .map-filters { flex:none; }
+  .map-filters button { min-height:2.75rem; }
+  .map-search { flex-shrink:0; }
+  .map-list { scroll-padding-block:.6rem; }
+  .map-row .map-name { overflow-wrap:anywhere; }
+  .embedded .map-list { overscroll-behavior-y:auto; }
+  .embedded .map-scene:not(.is-zoomed) { touch-action:pan-y; }
+  .standalone .map-scene { touch-action:none; }
+  @media (hover:hover) {
+    .plan-nav :is(a,button):hover { background:#e9f2ee; }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .plan-nav :is(a,button) { transition:transform 150ms ease-out,background-color 140ms; }
+    .plan-nav :is(a,button):active { transform:scale(.97); transition-duration:65ms; }
+  }
+  @media (max-width:38rem) { .plan-nav strong { display:none; } }
+  @media (max-width:47rem) {
+    .map-head { touch-action:none; }
+    .finder .grip { min-height:2.25rem; }
+    .finder[data-stop="2"] :is(.map-search,.map-directory) { visibility:hidden; }
+    .map-zoom { top:.55rem; right:auto; left:.55rem; }
+  }
+  @media (max-width:23rem), (max-height:37rem) {
+    .map-head { gap:.45rem; padding-inline:.8rem; }
+    .map-heading h3 { font-size:1.17rem; }
+    .map-heading p { font-size:.78rem; }
+    .map-filters { margin-inline:.8rem; }
+    .map-directory { padding-top:.55rem; }
+    .map-list { padding-inline:.8rem; }
+  }
+  @media (min-width:34rem) and (max-height:31rem) {
+    .map-board { margin:0 0 0 16.8rem; }
+    .map-scene { inset:.3rem 3.75rem .3rem 0; }
+    .finder { inset:.5rem auto .5rem .5rem; border-radius:1rem; width:16rem; height:auto; }
+    .finder .grip { display:none; }
+    .map-head { padding:.85rem .75rem 0; flex-wrap:wrap; gap:.65rem; }
+    .map-heading h3 { font-size:1.05rem; }
+    .map-heading p { display:none; }
+    .map-filters { margin-inline:.65rem; margin-bottom:0; }
+    .map-filters button { font-size:.8rem; min-height:2.2rem; }
+    .map-zoom { top:50%; right:.55rem; left:auto; bottom:auto; transform:translateY(-50%); display:grid; }
+    .map-zoom .map-icon + .map-icon { border:0; border-top:1px solid var(--map-rule); }
+  }
+}
+@media print {
+  body { --medeo-sans:system-ui,sans-serif; }
+  .print-plan > .venue-map .map-shell { display:grid; grid-template-rows:auto 162mm; }
+  .print-plan .map-body, .print-plan .map-directory, .print-plan .map-board { height:162mm; }
+  .print-plan .map-list { overflow:visible; }
+  .print-plan .map-board { min-height:0; }
+  .print-plan .map-scene { inset:2mm; height:158mm; }
+  .print-plan .map-heading p { margin-top:.3rem; }
+}
+
+.map-selection p:empty{display:none}#plan .partText,.merge>text:first-of-type{font-size:21px}</style></head>
+    <body><nav class="plan-nav" aria-label="Схема форума">
+  <a href="../#venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>К сайту форума</a>
+  <strong>ПромТуризмЮга</strong>
+  <button type="button" class="print-plan-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Печать</button>
+</nav><section id="venue-plan" class="venue-map map-page" aria-labelledby="plan-title"><div class="map-shell"><header class="map-head"><div class="map-heading"><h3 id="plan-title">Схема площадки</h3><p>Red Point · Краснодар, ул. Конгрессная, 4</p></div><div class="map-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"></circle><path d="m15 15 6 6"></path></svg><input id="venue-search" type="search" autocomplete="off" placeholder="Зона или мероприятие" aria-label="Найти зону или мероприятие"></div><button type="button" class="map-icon" data-print aria-label="Распечатать схему" title="Распечатать схему"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"></path></svg></button><button type="button" class="map-icon" data-expand aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"></path></svg></button></header><div class="map-body"><div class="map-directory"><div class="map-filters" role="group" aria-label="Фильтр схемы"><button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="places" aria-pressed="false">Зоны</button><button type="button" data-filter="events" aria-pressed="false">Программа</button></div><div class="map-list"><div class="map-detail" hidden><button type="button" data-return><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"></path></svg> Вся площадка</button><div class="map-selection" aria-live="polite"><span class="map-where"></span><h4></h4><p></p></div></div><div data-group="places"><h4>На площадке</h4><button type="button" class="map-row" data-point="1" data-info="" data-where="Главный вход" data-keys="двери отель" aria-pressed="false"><span class="map-number" aria-hidden="true">1</span><span><span class="map-name">Вход</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><button type="button" class="map-row" data-point="2" data-info="" data-where="Лобби" data-keys="бейдж стойка регистрации" aria-pressed="false"><span class="map-number" aria-hidden="true">2</span><span><span class="map-name">Регистрация форума</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><button type="button" class="map-row" data-point="3" data-info="" data-where="Лобби" data-keys="одежда вешалки" aria-pressed="false"><span class="map-number" aria-hidden="true">3</span><span><span class="map-name">Гардероб</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><button type="button" class="map-row" data-point="4" data-info="" data-where="Лобби" data-keys="фото" aria-pressed="false"><span class="map-number" aria-hidden="true">4</span><span><span class="map-name">Фотозона</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><button type="button" class="map-row" data-point="10" data-info="" data-where="Переговорная № 5" data-keys="организационный комитет организаторы помощь" aria-pressed="false"><span class="map-number" aria-hidden="true">10</span><span><span class="map-name">Оргкомитет</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div><div data-group="events"><h4>Программа</h4><button type="button" class="map-row" data-point="5" data-info="По пригласительным." data-where="Шардоне 3" data-keys="завтрак" aria-pressed="false"><span class="map-number" aria-hidden="true">5</span><span><span class="map-name">Бизнес-завтрак</span><span class="map-time">10:00–11:30 · Шардоне 3</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><button type="button" class="map-row" data-point="6" data-info="" data-where="Шардоне 1 и 2" data-keys="пленарка пленарная сессия" aria-pressed="false"><span class="map-number" aria-hidden="true">6</span><span><span class="map-name">Пленарное заседание</span><span class="map-time">12:00–14:00 · Шардоне 1 и 2</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><button type="button" class="map-row" data-point="7" data-info="Школа — ССУЗ/ВУЗ — предприятие: строим бесшовную траекторию профориентации в регионе" data-where="Шардоне 1" data-keys="профориентация секция 1" aria-pressed="false"><span class="map-number" aria-hidden="true">7</span><span><span class="map-name">Сессия № 1</span><span class="map-time">15:00–16:15 · Шардоне 1</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><button type="button" class="map-row" data-point="8" data-info="Цифровой путь туриста: от узнавания бренда промышленного туризма до бронирования экскурсии" data-where="Шардоне 3" data-keys="цифровой путь туриста секция 2" aria-pressed="false"><span class="map-number" aria-hidden="true">8</span><span><span class="map-name">Сессия № 2</span><span class="map-time">15:00–16:15 · Шардоне 3</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><button type="button" class="map-row" data-point="9" data-info="" data-where="Шардоне 1 и 2" data-keys="прием ужин" aria-pressed="false"><span class="map-number" aria-hidden="true">9</span><span><span class="map-name">Вечерний прием</span><span class="map-time">17:00–19:00 · Шардоне 1 и 2</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><button type="button" class="map-compare" data-compare>Показать обе сессии</button></div><p class="map-empty" hidden>Ничего не найдено. Попробуйте «фотозона» или «сессия».</p></div></div><div class="map-board"><div class="map-scene"><svg xmlns="http://www.w3.org/2000/svg" id="plan" viewBox="0 108 1122 1044" width="1122" height="1044" role="group" aria-label="План площадки форума">
+  <g id="scheme" font-family="Medeo Sans, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <pattern id="diagonal" patternUnits="userSpaceOnUse" width="9" height="9">
+        <rect width="9" height="9" fill="#d5e3c6"/>
+        <path d="M-1 1L1-1M0 9L9 0M8 10L10 8" stroke="#bccfac" stroke-width="1.25"/>
+      </pattern>
+      <pattern id="muted" width="10" height="10" patternUnits="userSpaceOnUse">
+        <rect width="10" height="10" fill="#f0ebdc"/>
+        <path d="M0 10 10 0" stroke="#e6decb" stroke-width="1.3"/>
+      </pattern>
+    </defs>
+    <g class="structure">
+      <path d="M190 432 221 341Q225 322 244 313L590 139Q617 125 642 140L754 216Q778 230 783 254L981 918 715 1073Q682 1090 665 1060L637 1015 665 995 541 828Q492 775 460 847L460 1023Q461 1046 440 1062L373 1116Q356 1132 331 1121L151 1065 76 1065Q34 1065 38 1020L55 762Q55 736 76 720L123 681 92 663 128 601 143 610 185 536 172 526 190 495Q173 483 185 447Z" stroke="#69816e" stroke-width="2.8" fill="#fffdf7"/>
+      <path d="M190 432 221 341Q225 322 244 313L590 139Q617 125 642 140L754 216Q773 228 779 245Q768 223 740 223H540V332L408 407 545 649 454 700 327 473H264Z" stroke="#859980" stroke-width="2.4" fill="#e9dfc9"/>
+      <path d="M408 407 540 332V223H740Q773 222 783 254L981 918 939 942 793 694 624 792 580 709 545 649Z" stroke="#859980" stroke-width="2.4" fill="url(#muted)"/>
+      <path d="M680 223 690 173M190 432 263 473H286m21 0h20l20 36m10 18 98 173 90-51M544 649 408 407 540 332V223H740" stroke="#5e7863" stroke-width="3.3" fill="none"/>
+      <path d="M286 473v10l10-10 11 10v-10M347 509l-8 5 13 3-4 14 9-4" stroke="#5e7863" stroke-width="2" fill="none"/>
+      <text x="359" y="379" text-anchor="middle" font-size="21" font-weight="550" fill="#415c4b">Ресторан</text>
+      <text x="431" y="548" text-anchor="middle" font-size="19" font-weight="550" fill="#415c4b">Бар</text>
+      <path d="M53 802H173V756H346V824H173V802H53Z" stroke="#859980" stroke-width="2.4" fill="#e4e6d5"/>
+      <path d="M230 756 250 730H323L343 756Z" stroke="#859980" stroke-width="2.4" fill="#e4e6d5"/>
+      <path d="M199 824H345V910H199Z" stroke="#859980" stroke-width="2.4" fill="#eef0e3"/>
+      <path d="M199 867H345" stroke="#5e7863" stroke-width="2" fill="none"/>
+      <path d="M236 910H345V980H236Z" stroke="#859980" stroke-width="2.4" fill="#e4e6d5"/>
+      <path d="M392 810H446L464 834Q459 844 459 868V1028Q459 1050 439 1064L421 1078H392Z" stroke="#859980" stroke-width="2.4" fill="#e4e6d5"/>
+      <path d="M392 868H459M392 973H459M310 1052V1114M310 1079H345M310 1104H334V1079" stroke="#5e7863" stroke-width="2" fill="none"/>
+      <g transform="translate(345 832) scale(1 1)">
+        <path d="M0 0v15" stroke="#fffdf7" stroke-width="6" fill="none"/>
+        <path d="M0 0H13M13 0A13 13 0 0 1 0 13" stroke="#5e7863" stroke-width="1.7" fill="none"/>
+      </g>
+      <g transform="translate(345 875) scale(1 1)">
+        <path d="M0 0v15" stroke="#fffdf7" stroke-width="6" fill="none"/>
+        <path d="M0 0H13M13 0A13 13 0 0 1 0 13" stroke="#5e7863" stroke-width="1.7" fill="none"/>
+      </g>
+      <g transform="translate(345 921) scale(1 1)">
+        <path d="M0 0v15" stroke="#fffdf7" stroke-width="6" fill="none"/>
+        <path d="M0 0H13M13 0A13 13 0 0 1 0 13" stroke="#5e7863" stroke-width="1.7" fill="none"/>
+      </g>
+      <g transform="translate(345 1057) scale(1 1)">
+        <path d="M0 0v15" stroke="#fffdf7" stroke-width="6" fill="none"/>
+        <path d="M0 0H13M13 0A13 13 0 0 1 0 13" stroke="#5e7863" stroke-width="1.7" fill="none"/>
+      </g>
+      <g transform="translate(392 829) scale(-1 1)">
+        <path d="M0 0v15" stroke="#fffdf7" stroke-width="6" fill="none"/>
+        <path d="M0 0H13M13 0A13 13 0 0 1 0 13" stroke="#5e7863" stroke-width="1.7" fill="none"/>
+      </g>
+      <g transform="translate(392 937) scale(-1 1)">
+        <path d="M0 0v15" stroke="#fffdf7" stroke-width="6" fill="none"/>
+        <path d="M0 0H13M13 0A13 13 0 0 1 0 13" stroke="#5e7863" stroke-width="1.7" fill="none"/>
+      </g>
+      <g transform="translate(392 1034) scale(-1 1)">
+        <path d="M0 0v15" stroke="#fffdf7" stroke-width="6" fill="none"/>
+        <path d="M0 0H13M13 0A13 13 0 0 1 0 13" stroke="#5e7863" stroke-width="1.7" fill="none"/>
+      </g>
+      <text x="272" y="853" text-anchor="middle" font-size="21" font-weight="700" fill="#415c4b">WC</text>
+      <svg x="259.5" y="874.5" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#415c4b" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="6" cy="4" r="1.2"/>
+        <circle cx="18" cy="4" r="1.2"/>
+        <path d="M3 14V9q0-1 1-1h4q1 0 1 1v5M5 11v10m2-10v10m10 0v-4h-3l3-9h2l3 9h-3v4"/>
+      </svg>
+      <text x="418" y="923" text-anchor="middle" font-size="19" font-weight="600" fill="#12392e"></text>
+      <circle cx="257" cy="344" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="349" cy="298" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="439" cy="254" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="545" cy="200" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="618" cy="165" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="690" cy="202" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="213" cy="436" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="265" cy="468" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="194" cy="658" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="122" cy="714" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="232" cy="725" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="347" cy="725" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="66" cy="758" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="515" cy="770" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="570" cy="843" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="624" cy="917" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="678" cy="990" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="693" cy="1067" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <circle cx="447" cy="1025" r="4.7" fill="#99aa8e" stroke="none" stroke-width="0"/>
+      <g transform="translate(306 580) rotate(-28)">
+        <rect x="0" y="0" width="31" height="104" rx="2" fill="#e1e7d2" stroke="#708873" stroke-width="2.3"/>
+        <path d="M0 0l31 33m0-33L0 33M0 34h31" stroke="#5e7863" stroke-width="1.55" fill="none"/>
+        <path d="M0 35l31 33m0-33L0 68M0 69h31" stroke="#5e7863" stroke-width="1.55" fill="none"/>
+        <path d="M0 70l31 33m0-33L0 103M0 104h31" stroke="#5e7863" stroke-width="1.55" fill="none"/>
+      </g>
+      <text x="266" y="621" text-anchor="middle" font-size="18.5" font-weight="550" fill="#415c4b">Лифты</text>
+      <text x="282" y="549" text-anchor="middle" font-size="17" font-weight="650" fill="#4b6857" letter-spacing="3.7">ЛОББИ</text>
+    </g>
+    <g class="spot" data-zone="1" role="button" tabindex="0" aria-label="1. Вход">
+      <path d="M92 663 128 601 174 628 138 690ZM172 526 207 470 250 495 218 553Z" stroke="#004c3c" stroke-width="3.5" fill="#d7e3c8" class="area"/>
+      <path d="M143 610 187 534" stroke="#004c3c" stroke-width="3.5" fill="none"/>
+      <circle cx="166" cy="574" r="27" fill="#fffdf7" stroke="#004c3c" stroke-width="3.4"/>
+      <path d="M139 574H166L180 551M166 574 180 597" stroke="#004c3c" stroke-width="2.7" fill="none"/>
+      <path d="M85 529 126 552m-7-21 7 21-22 4" stroke="#9e640b" stroke-width="5" fill="none"/>
+      <text x="90" y="504" text-anchor="middle" font-size="27" font-weight="730" fill="#12392e">Вход</text>
+      <g class="pin pin-1" style="transform-origin:166px 574px">
+        <circle cx="166" cy="574" r="22.5" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+        <text x="166" y="581.875" text-anchor="middle" font-size="22.5" font-weight="750" fill="#12392e">1</text>
+      </g>
+    </g>
+    <g class="spot" data-zone="3" role="button" tabindex="0" aria-label="3. Гардероб">
+      <path d="M455 699 545 649 580 709 472 730Z" stroke="#004c3c" stroke-width="3.8" fill="#cbdabe" class="area"/>
+      <path d="M523 693 600 574H644" stroke="#527966" stroke-width="2.4" fill="none" class="leader"/>
+      <svg x="649.5" y="556.5" width="31" height="31" viewBox="0 0 24 24" fill="none" stroke="#004c3c" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9.5 6a2.5 2.5 0 1 1 2.5 2.5V11l9.4 6.1Q23 19 20.5 19h-17Q1 19 2.6 17.1L12 11"/>
+      </svg>
+      <text x="692" y="581" text-anchor="start" font-size="24" font-weight="680" fill="#12392e">Гардероб</text>
+      <g class="pin pin-3" style="transform-origin:523px 693px">
+        <circle cx="523" cy="693" r="21" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+        <text x="523" y="700.35" text-anchor="middle" font-size="21" font-weight="750" fill="#12392e">3</text>
+      </g>
+    </g>
+    <g class="spot" data-zone="2" role="button" tabindex="0" aria-label="2. Регистрация форума">
+      <path d="M432 704 453 693 472 730 451 741Z" stroke="#004c3c" stroke-width="3.5" fill="#004c3c" class="area"/>
+      <path d="M454 718 419 702H404" stroke="#527966" stroke-width="2.4" fill="none" class="leader"/>
+      <text x="394" y="709" text-anchor="end" font-size="22" font-weight="700" fill="#12392e">Регистрация форума</text>
+      <g class="pin pin-2" style="transform-origin:453px 718px">
+        <circle cx="453" cy="718" r="21" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+        <text x="453" y="725.35" text-anchor="middle" font-size="21" font-weight="750" fill="#12392e">2</text>
+      </g>
+    </g>
+    <g class="spot" data-zone="4" role="button" tabindex="0" aria-label="4. Фотозона">
+      <path d="M562 719 579 709 624 790 606 800Z" stroke="#004c3c" stroke-width="3.2" fill="#004c3c" class="area"/>
+      <path d="M595 755 669 646H706" stroke="#527966" stroke-width="2.4" fill="none" class="leader"/>
+      <svg x="714" y="630" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#004c3c" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+      <text x="754" y="653" text-anchor="start" font-size="23" font-weight="680" fill="#12392e">Фотозона</text>
+      <g class="pin pin-4" style="transform-origin:595px 755px">
+        <circle cx="595" cy="755" r="21" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+        <text x="595" y="762.35" text-anchor="middle" font-size="21" font-weight="750" fill="#12392e">4</text>
+      </g>
+    </g>
+    <g class="spot" data-zone="10" role="button" tabindex="0" aria-label="10. Организационный комитет">
+      <path d="M345 1013V1053H270V980H345V988" stroke="#004c3c" stroke-width="4" fill="url(#diagonal)" class="area"/>
+      <path d="M306 1017H236" stroke="#527966" stroke-width="2.4" fill="none" class="leader"/>
+      <text x="221" y="1024" text-anchor="end" font-size="21" font-weight="690" fill="#12392e">Оргкомитет</text>
+      <g class="pin pin-10" style="transform-origin:306px 1017px">
+        <circle cx="306" cy="1017" r="22" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+        <text x="306" y="1024.7" text-anchor="middle" font-size="19.36" font-weight="750" fill="#12392e">10</text>
+      </g>
+    </g>
+    <g id="hall" transform="translate(624 792) rotate(-30)">
+      <g class="part" data-hall="1" role="button" aria-label="Конференц-зал, Шардоне 1" tabindex="0">
+        <rect x="0" y="0" width="196" height="97" rx="0" fill="url(#diagonal)" class="area"/>
+        <text x="98" y="34" text-anchor="middle" font-size="23.5" font-weight="720" fill="#12392e" class="partText">Шардоне 1</text>
+      </g>
+      <g class="part" data-hall="2" role="button" aria-label="Конференц-зал, Шардоне 2" tabindex="0">
+        <rect x="0" y="97" width="196" height="97" rx="0" fill="url(#diagonal)" class="area"/>
+        <text x="98" y="154" text-anchor="middle" font-size="23.5" font-weight="720" fill="#12392e" class="partText">Шардоне 2</text>
+      </g>
+      <g class="part" data-hall="3" role="button" aria-label="Конференц-зал, Шардоне 3" tabindex="0">
+        <rect x="0" y="194" width="196" height="97" rx="0" fill="url(#diagonal)" class="area"/>
+        <text x="98" y="228" text-anchor="middle" font-size="23.5" font-weight="720" fill="#12392e" class="partText">Шардоне 3</text>
+      </g>
+      <g class="merge" pointer-events="none" display="none">
+        <rect x="0" y="0" width="196" height="194" rx="0" fill="#004c3c"/>
+        <text x="98" y="69" text-anchor="middle" font-size="24" font-weight="710" fill="white">Шардоне 1 и 2</text>
+        <text x="98" y="97" text-anchor="middle" font-size="18" font-weight="520" fill="white">объединены</text>
+        <g class="merged-6" data-open="6" role="button" aria-label="Пленарное заседание в объединенном зале" tabindex="0">
+          <g class="pin pin-6" style="transform-origin:98px 141px">
+            <circle cx="98" cy="141" r="24" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+            <text x="98" y="149.4" text-anchor="middle" font-size="24" font-weight="750" fill="#12392e">6</text>
+          </g>
+        </g>
+        <g class="merged-9" data-open="9" role="button" aria-label="Вечерний прием в объединенном зале" tabindex="0">
+          <g class="pin pin-9" style="transform-origin:98px 141px">
+            <circle cx="98" cy="141" r="24" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+            <text x="98" y="149.4" text-anchor="middle" font-size="24" font-weight="750" fill="#12392e">9</text>
+          </g>
+        </g>
+      </g>
+      <g pointer-events="none">
+        <path d="M0 31V0H196V291H0V260 M0 223V164 M0 127V67" stroke="#004c3c" stroke-width="4.6" fill="none"/>
+        <path d="M2 97H194" stroke="#527966" stroke-width="2.6" fill="none" class="seam seam-1" stroke-dasharray="7 6"/>
+        <path d="M2 194H194" stroke="#527966" stroke-width="2.6" fill="none" class="seam seam-2" stroke-dasharray="7 6"/>
+        <path d="M0 31h8M0 67h8" stroke="#004c3c" stroke-width="3.6" fill="none"/>
+        <path d="M-12 42l7 7-7 7" stroke="#004c3c" stroke-width="3.8" fill="none"/>
+        <path d="M0 128h8M0 164h8" stroke="#004c3c" stroke-width="3.6" fill="none"/>
+        <path d="M-12 139l7 7-7 7" stroke="#004c3c" stroke-width="3.8" fill="none"/>
+        <path d="M0 224h8M0 260h8" stroke="#004c3c" stroke-width="3.6" fill="none"/>
+        <path d="M-12 235l7 7-7 7" stroke="#004c3c" stroke-width="3.8" fill="none"/>
+        <path d="M205 1h11v192h-11 M216 97h12" stroke="#004c3c" stroke-width="3.9" fill="none" class="bracket"/>
+      </g>
+      <g class="spot" data-zone="7" role="button" tabindex="0" aria-label="7. Сессия 1">
+        <g class="pin pin-7" style="transform-origin:98px 68px">
+          <circle cx="98" cy="68" r="21" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+          <text x="98" y="75.35" text-anchor="middle" font-size="21" font-weight="750" fill="#12392e">7</text>
+        </g>
+      </g>
+      <g class="spot" data-zone="5" role="button" tabindex="0" aria-label="5. Бизнес-завтрак">
+        <g class="pin pin-5" style="transform-origin:73px 262px">
+          <circle cx="73" cy="262" r="21" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+          <text x="73" y="269.35" text-anchor="middle" font-size="21" font-weight="750" fill="#12392e">5</text>
+        </g>
+      </g>
+      <g class="spot" data-zone="8" role="button" tabindex="0" aria-label="8. Сессия 2">
+        <g class="pin pin-8" style="transform-origin:123px 262px">
+          <circle cx="123" cy="262" r="21" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+          <text x="123" y="269.35" text-anchor="middle" font-size="21" font-weight="750" fill="#12392e">8</text>
+        </g>
+      </g>
+    </g>
+    <g id="combined">
+      <path d="M870 762 952 715V510" stroke="#004c3c" stroke-width="3.1" fill="none" class="callLine"/>
+      <circle cx="870" cy="762" r="5.4" fill="#004c3c" stroke="none" stroke-width="0"/>
+      <g transform="translate(0 -40)">
+        <rect x="769" y="330" width="328" height="220" rx="12" fill="#fffdf7" stroke="#8ca38a" stroke-width="2" class="callBox"/>
+        <text x="794" y="372" text-anchor="start" font-size="27" font-weight="740" fill="#004c3c">Шардоне 1 и 2</text>
+        <text x="794" y="401" text-anchor="start" font-size="21" font-weight="510" fill="#325844">объединены</text>
+        <path d="M795 419H1071" stroke="#c8d1b7" stroke-width="1.8" fill="none"/>
+        <g class="spot" data-zone="6" role="button" tabindex="0" aria-label="6. Пленарное заседание">
+          <rect x="779" y="424" width="307" height="62" rx="5" fill="transparent"/>
+          <g class="pin pin-6" style="transform-origin:811px 456px">
+            <circle cx="811" cy="456" r="20" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+            <text x="811" y="463" text-anchor="middle" font-size="20" font-weight="750" fill="#12392e">6</text>
+          </g>
+          <text x="847" y="450" text-anchor="start" font-size="21" font-weight="660" fill="#12392e">Пленарное</text>
+          <text x="847" y="475" text-anchor="start" font-size="21" font-weight="660" fill="#12392e">заседание</text>
+        </g>
+        <g class="spot" data-zone="9" role="button" tabindex="0" aria-label="9. Вечерний прием">
+          <rect x="779" y="487" width="307" height="54" rx="5" fill="transparent"/>
+          <g class="pin pin-9" style="transform-origin:811px 514px">
+            <circle cx="811" cy="514" r="20" fill="#f1bd42" stroke="#fffdf7" stroke-width="3.3" class="disc"/>
+            <text x="811" y="521" text-anchor="middle" font-size="20" font-weight="750" fill="#12392e">9</text>
+          </g>
+          <text x="847" y="521" text-anchor="start" font-size="21" font-weight="660" fill="#12392e">Вечерний прием</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
+</div><div class="map-zoom"><button type="button" class="map-icon" data-zoom="in" aria-label="Приблизить" title="Приблизить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button><button type="button" class="map-icon" data-zoom="out" aria-label="Отдалить" title="Отдалить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button type="button" class="map-icon" data-zoom="reset" aria-label="Показать всю площадку" title="Показать всю площадку"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><path d="M12 2v3m-10 7h3m14 0h3m-10 7v3"></path><circle cx="12" cy="12" r="1.5"></circle></svg></button></div></div></div></div><dialog class="map-dialog" aria-label="Схема площадки"></dialog></section><script>(function installPrint() {
+  const map = document.querySelector('#venue-plan');
+  const paper = map.cloneNode(true);
+  const button = document.querySelector('.print-plan-button');
+  button.onclick = () => window.print();
+  window.addEventListener('beforeprint', () => {
+    map.replaceWith(paper);
+    document.body.classList.add('print-plan');
+  });
+  window.addEventListener('afterprint', () => {
+    paper.replaceWith(map);
+    document.body.classList.remove('print-plan');
+  });
+})();
+// The same floor plan is used inside the venue section and on the shareable page.
+const root = document.getElementById('venue-plan');
+if (root) setupMap(root);
+
+function setupMap(root) {
+  const get = selector => root.querySelector(selector);
+  const all = selector => [...root.querySelectorAll(selector)];
+  const shell = get('.map-shell'), dialog = get('.map-dialog'), expand = get('[data-expand]');
+  const scene = get('.map-scene'), plan = get('#plan'), scheme = get('#scheme');
+  const list = get('.map-list'), detail = get('.map-detail'), search = get('#venue-search');
+  const rows = all('[data-point]'), groups = all('[data-group]'), tabs = all('[data-filter]');
+  const compare = get('[data-compare]'), back = get('[data-return]');
+  const standalone = root.classList.contains('map-page');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const halls = {5:[3], 6:[1,2], 7:[1], 8:[3], 9:[1,2], 11:[1,3], 12:[1], 13:[1,2], 14:[3]};
+  const related = {11:[7,8], 12:[7,6,9], 13:[6,9], 14:[5,8]};
+  const overview = {
+    11:['Параллельные сессии','Шардоне 1 и 3',''],
+    12:['Шардоне 1','Конференц-зал',''],
+    13:['Шардоне 2','Конференц-зал',''],
+    14:['Шардоне 3','Конференц-зал',''],
+  };
+  // Coordinates from the Red Point plan, in SVG units. All five events share a single hall.
+  const stops = {1:[166,575,1.67], 2:[453,719,1.76], 3:[524,694,1.8], 4:[601,753,1.68], 10:[307,1016,1.58]};
+  const normalize = value => value.toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
+  const index = rows.map(row => {
+    const n = Number(row.dataset.point);
+    const hall = halls[n]?.map(part => 'зал шардоне ' + part).join(' ') || '';
+    const title = row.querySelector('.map-name').textContent;
+    const topic = [7,8].includes(n) ? row.dataset.info : '';
+    return {n, row, title, words:normalize([title, row.dataset.keys, row.dataset.where, hall,topic].join(' '))};
+  });
+  let filter = 'all', selected = 0, matches = [];
+  function highlight(id) {
+    const parts = halls[id] || [], active = related[id] || [id];
+    const states = {
+      mergeOn:[6,9,13].includes(id), onlyBoth:id === 13, focused:parts.length > 0,
+      only5:id === 5, only8:id === 8 || id === 11, ev6:id === 6, ev9:id === 9,
+    };
+    for (const [name, on] of Object.entries(states)) scheme.classList.toggle(name,on);
+    for (const spot of all('[data-zone]')) {
+      const n = Number(spot.dataset.zone), on = active.includes(n);
+      spot.classList.toggle('active',on);
+      spot.classList.toggle('mild',!on && (id > 0 || !matches.includes(n)));
+      spot.setAttribute('aria-pressed',String(on && id === selected));
+    }
+    for (const room of all('[data-hall]')) {
+      const on = parts.includes(Number(room.dataset.hall));
+      room.classList.toggle('active',on);
+      room.classList.toggle('dim',parts.length > 0 && !on);
+    }
+  }
+  function updateList() {
+    const q = normalize(search.value);
+    const session = q.match(/^(?:сессия|секция) ([12])$/);
+    const part = q.match(/^(?:шардоне|зал) ([123])$/);
+    matches = [];
+    for (const {n, row, words} of index) {
+      const match = session ? n === 6 + Number(session[1])
+        : part ? halls[n]?.includes(Number(part[1]))
+        : /^\d+$/.test(q) ? Number(q) === n : q.split(' ').every(term => words.includes(term));
+      const category = row.closest('[data-group]').dataset.group;
+      const visible = selected ? (related[selected]?.includes(n) ?? ((n in halls) === (selected in halls) && n !== selected))
+        : (filter === 'all' || filter === category) && match;
+      row.hidden = !visible;
+      if (visible) matches.push(n);
+    }
+    for (const group of groups) group.hidden = !group.querySelector('[data-point]:not([hidden])');
+    compare.hidden = Boolean(q) || selected === 11 || selected > 11;
+    get('.map-empty').hidden = matches.length > 0;
+    get('.map-filters').hidden = Boolean(selected);
+    for (const tab of tabs) tab.setAttribute('aria-pressed',String(filter === tab.dataset.filter));
+    detail.hidden = !selected;
+    if (selected) {
+      const item = index.find(item => item.n === selected);
+      const [title, where, info] = overview[selected] || [
+        item.title, item.row.querySelector('.map-time')?.textContent || item.row.dataset.where, item.row.dataset.info,
+      ];
+      get('.map-where').textContent = where;
+      get('.map-selection h4').textContent = title;
+      get('.map-selection p').textContent = info;
+    }
+    list.scrollTop = 0;
+    highlight(selected || (matches.length === 1 ? matches[0] : 0));
+  }
+
+  const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
+  const home = [561,630,1];
+  let view = home, frame = 0;
+  const scale = zoom => Math.min(scene.clientWidth / 1122, scene.clientHeight / 1044) * zoom;
+  function position(x,y,zoom) {
+    const z = clamp(zoom,1,4.7), s = scale(z);
+    if (!s) return;
+    const w = scene.clientWidth / s, h = scene.clientHeight / s;
+    const dx = Math.max(0, (1122-w)/2 + Math.min(46,(z-1)*180));
+    const dy = Math.max(0, (1044-h)/2 + Math.min(38,(z-1)*180));
+    x = clamp(x,561-dx,561+dx);
+    y = clamp(y,630-dy,630+dy);
+    view = [x,y,z];
+    plan.setAttribute('viewBox',[x-w/2, y-h/2, w, h].join(' '));
+    scheme.classList.toggle('inset',z > 1.3);
+    scene.classList.toggle('is-zoomed',z > 1.01);
+    get('[data-zoom="out"]').disabled = z <= 1.001;
+    get('[data-zoom="in"]').disabled = z >= 4.699;
+  }
+  function focusMap(id, animate = true) {
+    cancelAnimationFrame(frame);
+    const mobile = scene.clientWidth < 480;
+    const dest = id in halls ? [776,851,mobile ? 2.01 : 1.75] : [...(stops[id] || home)];
+    if (mobile && stops[id]) dest[2] *= 1.13;
+    if (!animate || reduced.matches) return position(...dest);
+    const from = view, start = performance.now();
+    function tick(now) {
+      const t = clamp((now-start)/340,0,1);
+      position(...dest.map((target,i) => target + (from[i]-target) * (1-t)**3));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function select(id, keyboard = false) {
+    selected = id;
+    filter = 'all';
+    search.value = '';
+    updateList();
+    focusMap(id);
+    if (keyboard) (id ? back : tabs[0]).focus({preventScroll:true});
+    if (!standalone && !dialog.open && scene.clientWidth < 680) {
+      scene.scrollIntoView({block:'nearest',behavior:reduced.matches ? 'instant' : 'smooth'});
+    }
+  }
+  for (const {row,n} of index) row.onclick = e => select(n,e.detail === 0);
+  for (const tab of tabs) tab.onclick = () => {
+    filter = tab.dataset.filter;
+    search.value = '';
+    updateList();
+    focusMap(0);
+  };
+  back.onclick = e => select(0,e.detail === 0);
+  compare.onclick = e => select(11,e.detail === 0);
+  search.oninput = () => {
+    selected = 0;
+    filter = 'all';
+    updateList();
+    focusMap(matches.length === 1 ? matches[0] : 0);
+  };
+  search.onkeydown = e => {
+    if (e.key === 'Enter' && matches.length) {
+      e.preventDefault();
+      search.blur();
+      select(matches[0],true);
+    }
+  };
+  const point = target => {
+    const g = target.closest('[data-open], [data-zone], [data-hall]');
+    if (!g) return 0;
+    return Number(g.dataset.open || g.dataset.zone) || Number(g.dataset.hall)+11;
+  };
+  for (const pin of all('.spot .pin')) {
+    const hit = pin.querySelector('circle').cloneNode();
+    hit.setAttribute('class','tap');
+    hit.setAttribute('fill','transparent');
+    hit.setAttribute('stroke','none');
+    hit.setAttribute('r',pin.closest('#hall') ? 23 : 30);
+    pin.prepend(hit);
+  }
+  function zoomBy(factor, clientX, clientY) {
+    cancelAnimationFrame(frame);
+    const [x,y,z] = view, target = clamp(z*factor,1,4.7);
+    const rect = scene.getBoundingClientRect();
+    const k = (1-z/target)/scale(z);
+    position(x+(clientX == null ? 0 : clientX-rect.x-rect.width/2)*k,
+      y+(clientY == null ? 0 : clientY-rect.y-rect.height/2)*k,target);
+  }
+  get('[data-zoom="in"]').onclick = () => zoomBy(1.32);
+  get('[data-zoom="out"]').onclick = () => zoomBy(1/1.32);
+  get('[data-zoom="reset"]').onclick = () => select(0);
+  shell.addEventListener('keydown', e => {
+    if (e.target === search || e.metaKey || e.ctrlKey || e.altKey) return;
+    const id = point(e.target);
+    if (id && ['Enter',' '].includes(e.key)) { e.preventDefault(); select(id,true); }
+    else if (['+','='].includes(e.key)) zoomBy(1.3);
+    else if (e.key === '-') zoomBy(1/1.3);
+    else if (e.key === '0' || e.key === 'Escape' && !dialog.open) select(0,true);
+  });
+  // Page scrolling stays native. Only the expanded map consumes the wheel.
+  scene.addEventListener('wheel', e => {
+    if (!dialog.open || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    zoomBy(Math.exp(-clamp(e.deltaY,-180,180)*.0019),e.clientX,e.clientY);
+  },{passive:false});
+  const pointers = new Map();
+  let drag, moved = false;
+  function sample() {
+    const [a,b] = pointers.values();
+    if (!a) return null;
+    const r = scene.getBoundingClientRect();
+    return {
+      x: (a.clientX+(b||a).clientX-r.width)/2-r.x,
+      y: (a.clientY+(b||a).clientY-r.height)/2-r.y,
+      distance:b ? Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)) : 1,
+      view,
+    };
+  }
+  scene.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    cancelAnimationFrame(frame);
+    moved = pointers.size > 0;
+    pointers.set(e.pointerId,e);
+    drag = sample();
+  });
+  scene.addEventListener('pointermove', e => {
+    if (!drag || !pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId,e);
+    const now = sample();
+    if (!moved && Math.hypot(now.x-drag.x,now.y-drag.y)<6) return;
+    moved = true;
+    scene.setPointerCapture(e.pointerId);
+    scene.classList.add('drag');
+    const [x,y,z] = drag.view;
+    const next = clamp(z*now.distance/drag.distance,1,4.7);
+    position(x+drag.x/scale(z)-now.x/scale(next),y+drag.y/scale(z)-now.y/scale(next),next);
+  });
+  function end(e) {
+    if (pointers.delete(e.pointerId)) drag = sample();
+    if (!drag) scene.classList.remove('drag');
+  }
+  scene.addEventListener('pointerleave',end);
+  scene.addEventListener('pointerup',end);
+  scene.addEventListener('pointercancel',end);
+  plan.addEventListener('click', e => {
+    const id = point(e.target);
+    if (id && !moved) select(id);
+  });
+  scene.addEventListener('dblclick',e => { if (!point(e.target)) zoomBy(1.55,e.clientX,e.clientY); });
+  const label = text => { expand.title = text; expand.setAttribute('aria-label',text); };
+  function collapse() {
+    root.prepend(shell);
+    label('На весь экран');
+    expand.focus({preventScroll:true});
+  }
+  expand.onclick = () => {
+    if (dialog.open) return dialog.close();
+    root.style.setProperty('--inline-height',shell.offsetHeight + 'px');
+    dialog.append(shell);
+    label('Закрыть полноэкранный режим');
+    dialog.showModal();
+    expand.focus({preventScroll:true});
+  };
+  dialog.addEventListener('close', collapse);
+  get('[data-print]').onclick = () => {
+    if (dialog.open) { dialog.close(); collapse(); }
+    // Print the original diagram and legend once, independent of filters or selected hall.
+    const sheet = root.cloneNode(true);
+    sheet.classList.remove('is-ready');
+    sheet.querySelectorAll('[data-group],[data-point]').forEach(node => node.hidden = false);
+    sheet.querySelectorAll('.map-detail,.map-empty,dialog').forEach(node => node.remove());
+    sheet.querySelector('#plan').setAttribute('viewBox','0 108 1122 1044');
+    sheet.querySelector('#scheme').removeAttribute('class');
+    sheet.querySelectorAll('.active,.mild,.dim').forEach(node => node.classList.remove('active','mild','dim'));
+    const origin = document.createComment('venue plan');
+    root.replaceWith(origin);
+    document.body.append(sheet);
+    document.body.classList.add('print-plan');
+    const restore = () => {
+      document.body.classList.remove('print-plan');
+      sheet.remove();
+      origin.replaceWith(root);
+    };
+    window.addEventListener('afterprint',restore,{once:true});
+    try { window.print(); } catch { restore(); }
+  };
+  root.classList.add('is-ready');
+  const id = Number(location.hash.slice(1));
+  if (standalone && Number.isInteger(id) && id > 0 && id <= 14) selected = id;
+  updateList();
+  new ResizeObserver(() => focusMap(selected || (matches.length === 1 ? matches[0] : 0),false)).observe(scene);
+}
+
+// Prototype only. Keep the actual plan, names and search behaviour.
+(() => {
+  const q = key => document.querySelector(key);
+  const shell = q('.map-shell'), board = q('.map-board'), head = q('.map-head');
+  const detail = q('.map-detail'), directory = q('.map-directory');
+  const phone = matchMedia('(max-width: 47rem) and (min-height: 31.01rem), (max-width: 33.99rem)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const finder = document.createElement('div'), grip = document.createElement('button');
+  finder.className = 'finder';
+  grip.className = 'grip';
+  grip.type = 'button';
+  grip.setAttribute('aria-label','Развернуть или свернуть список');
+  shell.append(finder);
+  finder.append(grip,head,directory);
+
+  let stops, y, speed = 0, target = 1, frame, last, drag, suppressClick = false;
+  const paint = () => {
+    const h = shell.clientHeight;
+    finder.style.transform = 'translateY(' + Math.round(y) + 'px)';
+    finder.style.height = Math.max(100, h-y) + 'px';
+    const visible = Math.max(stops[1], Math.min(y,stops[2]));
+    board.style.transform = 'translateY(' + (visible-stops[1])*.5 + 'px)';
+    finder.dataset.stop = String(target);
+    grip.setAttribute('aria-expanded',String(target===0));
+  };
+  // Integrate a damped spring with short substeps, retaining velocity across reversals.
+  function tick(now) {
+    let remaining = Math.min(.05,Math.max(0,(now-last)/1000));
+    last = now;
+    const goal = stops[target], frequency = 2*Math.PI/.31;
+    while (remaining > 0) {
+      const step = Math.min(remaining,1/120);
+      speed += ((goal-y)*frequency*frequency - 2*frequency*.92*speed)*step;
+      y += speed*step;
+      remaining -= step;
+    }
+    if (Math.abs(goal-y) < .2 && Math.abs(speed) < 3) {
+      y=goal; speed=0;
+    } else frame = requestAnimationFrame(tick);
+    paint();
+  }
+  function settle(index, instantly = false) {
+    if (!phone.matches) return;
+    cancelAnimationFrame(frame);
+    target=index;
+    if (instantly || reduced.matches) {
+      y=stops[index]; speed=0; paint();
+    } else {
+      last=performance.now();
+      frame=requestAnimationFrame(tick);
+    }
+  }
+  function resize() {
+    const h=shell.clientHeight;
+    cancelAnimationFrame(frame);
+    if (!phone.matches) {
+      finder.removeAttribute('style');
+      board.removeAttribute('style');
+      return;
+    }
+    stops = [Math.min(64,h*.075), Math.round(Math.max(h*.43,Math.min(h*.515,h-318))), h-98];
+    board.style.height = stops[1]+'px';
+    settle(target,true);
+  }
+  resize();
+  new ResizeObserver(resize).observe(shell);
+  finder.addEventListener('pointerdown', e => {
+    if (!phone.matches || e.button !== 0 || !e.isPrimary || e.target.closest('.map-search') ||
+        !e.target.closest('.grip,.map-head')) return;
+    cancelAnimationFrame(frame);
+    suppressClick=false;
+    drag={id:e.pointerId,offset:e.clientY-y,first:e.clientY,history:[[e.timeStamp,e.clientY]]};
+    e.target.setPointerCapture(e.pointerId);
+  });
+  finder.addEventListener('pointermove', e => {
+    if (e.pointerId!==drag?.id) return;
+    if (!suppressClick && Math.abs(e.clientY-drag.first)<5) return;
+    suppressClick=true;
+    const proposed=e.clientY-drag.offset;
+    const limit=Math.max(stops[0],Math.min(stops[2],proposed));
+    const over=proposed-limit;
+    y = limit+over/(2.6+Math.abs(over)/32);
+    drag.history.push([e.timeStamp,e.clientY]);
+    while(drag.history.length>2 && e.timeStamp-drag.history[0][0]>90)drag.history.shift();
+    paint();
+  });
+  function release(e) {
+    if (e.pointerId!==drag?.id) return;
+    const [time,start]=drag.history[0], t=e.timeStamp-time;
+    const pause=e.timeStamp-drag.history.at(-1)[0];
+    drag=null;
+    if (!suppressClick) return settle(target);
+    speed=t>0 && pause<90 ? Math.max(-2400,Math.min(2400,(e.clientY-start)*1000/t)) : 0;
+    const rest=y+(speed/1000)*.998/(1-.998);
+    settle(stops.reduce((best,pos,i)=>Math.abs(pos-rest)<Math.abs(stops[best]-rest)?i:best,0));
+  }
+  finder.addEventListener('pointerup',release);
+  finder.addEventListener('pointercancel', e=>{
+    if (drag?.id===e.pointerId) { drag=null; speed=0;settle(target); }
+  });
+  grip.onclick=e=>{ if(!suppressClick || !e.detail)settle(target===1 ? 0 : 1,!e.detail); };
+  grip.onkeydown=e=>{
+    if (!['ArrowUp','ArrowDown'].includes(e.key))return;
+    e.preventDefault();settle(Math.max(0,Math.min(2,target+(e.key==='ArrowUp'?-1:1))),true);
+  };
+  head.addEventListener('click',e=>{if(!suppressClick && e.target===head)settle(target===1?0:1)});
+  q('#venue-search').onfocus=()=>settle(0);
+  const sync = () => {
+    if (detail.hidden && !finder.hasAttribute('data-selected')) return;
+    finder.toggleAttribute('data-selected',!detail.hidden);
+    settle(1);
+  };
+  new MutationObserver(sync).observe(detail,{attributes:true,attributeFilter:['hidden']});
+  finder.addEventListener('focusin',e=>{
+    if (e.target.matches('.map-row:focus-visible,.map-compare:focus-visible') && phone.matches)settle(0,true);
+  });
+  document.addEventListener('keydown', e=>{
+    if (e.key==='Escape' && detail.hidden) {
+      q('#venue-search').blur();settle(1,true);
+    }
+  });
+})();
+
+(function polishMap() {
+  const finder = document.querySelector('.finder');
+  if (window.self !== window.top) {
+    finder.querySelector('#plan-title').textContent = 'Red Point';
+    finder.querySelector('.map-heading p').textContent = 'Краснодар, ул. Конгрессная, 4';
+  }
+  const detail = finder.querySelector('.map-detail');
+  const search = finder.querySelector('#venue-search');
+  // Links to a specific room (e.g. #6) are applied before the experimental sheet mounts.
+  finder.toggleAttribute('data-selected',!detail.hidden);
+  finder.addEventListener('pointerdown', e => {
+    if (e.target.closest('.grip') && document.activeElement===search) search.blur();
+  });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let transition;
+  new MutationObserver(() => {
+    if (detail.hidden) return;
+    if (!reduced.matches) {
+      transition?.cancel();
+      transition = detail.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],
+        {duration:155,easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+  }).observe(detail.querySelector('h4'),{childList:true});
+})();</script></body></html>
