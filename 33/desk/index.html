@@ -1,0 +1,266 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Кабинет организатора · Демонстрация · ЮгПромТуризм</title><style>
+*{box-sizing:border-box}
+body,h1,h2,p,ul,dl,dd{margin:0}
+body{color:var(--ink);background:var(--canvas);font:16px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit;background:none;border:0;padding:0;min-width:0}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;text-align:left;gap:8px}
+button:disabled{opacity:.26;cursor:default}
+svg{width:20px;height:20px;flex-shrink:0;pointer-events:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.brand,.heading,.bar,.tools,label{display:flex;align-items:center;gap:8px}
+.brand{font-weight:700}
+.brand svg{width:48px;height:auto}
+.tools{gap:12px}
+label{position:relative;min-width:0;padding:0 12px;border-radius:10px;height:46px;color:var(--muted)}
+input,select{width:100%;height:100%;outline:none!important;color:var(--ink)}
+label:focus-within{box-shadow:0 0 0 2px var(--green)}
+input::placeholder{color:var(--muted);opacity:1}
+.search{flex:1}
+.search svg{margin-left:-2px}
+select{appearance:none;position:absolute;inset:0;padding:0 16px 0 40px;text-overflow:ellipsis}
+.sort{width:182px}
+.session{width:256px}
+#total,small,#number,time{font-variant-numeric:tabular-nums}
+#total{color:var(--muted)}
+#empty{text-align:center;padding:40px 8px}
+#reset{color:var(--green);min-height:44px;font-weight:600}
+#body button{font-weight:600;line-height:1.28}
+td,li,dd,#name,.company{overflow-wrap:anywhere}
+li,tr{cursor:pointer}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:none;background:white;color:var(--ink);padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(8 28 24/.34)}
+.bar{position:sticky;top:0;padding:8px 16px;background:white;z-index:1}
+.bar button{height:44px;width:44px;color:var(--green);border-radius:50%}
+.bar button:enabled:hover{background:#edf3ef}
+#number{font-size:14px;color:var(--muted)}
+#close{margin-left:auto}
+article{padding:24px}
+h2{line-height:1.16;font-size:25px;letter-spacing:-.02em;text-wrap:balance}
+#role{color:var(--muted);margin:8px 0 24px}
+dl div{padding:16px 0;border-top:1px solid var(--line)}
+dt{font-size:14px;color:var(--muted);margin-bottom:4px}
+dd{white-space:pre-line}
+@media(max-width:760px){
+  .tools{display:grid;grid-template-columns:1fr 48px;gap:8px}
+  .search{grid-column:1/-1}
+  .tools .session,.tools .sort{width:100%}
+  .sort select{opacity:0;padding:0}
+  .sort{justify-content:center;overflow:hidden}
+  article{padding:16px}
+}
+
+:root{--font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--ink:#1b201e;--muted:#626a67;--green:#007653;--line:#e4e6e5;--canvas:white;--ease:cubic-bezier(.22,.72,.24,1)}
+body{display:grid;grid-template-columns:296px minmax(0,1fr);letter-spacing:-.01em}
+aside{position:sticky;top:0;align-self:start;min-height:100vh;background:#f4f6f5;padding:32px 16px;border-right:1px solid var(--line)}
+.brand{margin-inline:8px;font-size:19px;letter-spacing:-.04em}
+aside p{font-size:14px;color:var(--muted);margin:8px}
+nav{margin-top:32px}
+nav button{font-size:16px;width:100%;gap:12px;min-height:48px;padding:8px 12px;justify-content:flex-start;border-radius:12px;line-height:1.3}
+nav button:nth-child(2){margin-top:16px}
+nav svg{color:var(--green)}
+small{font-size:14px;color:var(--muted);margin-left:auto}
+nav [aria-pressed=true]{color:#005d44;background:#d9ebe4;font-weight:600}
+nav [aria-pressed=true] small{color:inherit}
+main{width:min(100%,1088px);padding:32px clamp(24px,4vw,64px);margin-inline:auto}
+.heading{gap:16px;margin-bottom:24px;align-items:baseline}
+h1{font-size:34px;line-height:40px;letter-spacing:-.04em;font-weight:700}
+#total{font-size:22px;font-weight:500;color:#737b77}
+.demo{color:var(--muted);font-size:14px;margin-left:auto;font-weight:400}
+.tools{gap:8px}
+label{height:44px;background:#f1f3f2;border-radius:12px}
+label.sort{color:var(--green);background:transparent;font-size:15px}
+.sort select{color:inherit;font-weight:600;padding-right:2px}
+.session{display:none}
+.head{font-size:13px;color:var(--muted);font-weight:500;padding-block:24px 8px;border-bottom:1px solid var(--line)}
+.head,li{display:grid;grid-template-columns:44px minmax(0,1.35fr) minmax(0,1fr) 64px 16px;align-items:center;gap:16px;padding-inline:8px}
+.head :first-child{grid-column:1/3}
+.head :last-child,time{text-align:right}
+ul{list-style:none;padding:0}
+li{min-height:80px;padding-block:12px;position:relative}
+li+li::before{content:"";position:absolute;inset:0 0 auto 68px;height:1px;background:var(--line)}
+li>div{min-width:0}
+li button{font-size:16px;letter-spacing:-.015em}
+li button::after{content:"";position:absolute;inset:0}
+.company{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.agenda{font-size:14px;line-height:1.45;color:#414944}
+time{font-size:14px;color:var(--muted)}
+li>svg{width:16px;color:#8d9490;stroke-width:2.2}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;line-height:1;font-size:16px;font-weight:600;color:#116550;background:#daf2ea}
+.tone1{color:#435879;background:#e1e9fa}.tone2{color:#734f18;background:#faeed7}.tone3{color:#605075;background:#ede6f5}
+dialog{max-width:calc(100% - 32px);max-height:calc(100dvh - 32px);width:456px;border-radius:24px;box-shadow:0 24px 64px #16251f24}
+article{padding:0 32px 16px}
+article .avatar{margin:8px auto 16px;font-size:26px;width:72px;height:72px}
+h2,#role{text-align:center}
+.bar{padding:8px}
+@media(hover:hover){
+  li:hover,nav button[aria-pressed=false]:hover,label.sort:hover{background:#f2f5f3;border-radius:12px}
+  nav button[aria-pressed=false]:hover{background:#e8ece9}
+}
+@media(max-width:1100px){
+  body{display:block}
+  aside{display:none}
+  main{padding-top:24px}
+  .session{display:flex;width:240px}
+}
+@media(max-width:760px){
+  main{padding:24px 16px}
+  .heading{gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  h1{font-size:28px;line-height:34px}
+  #total{font-size:18px}
+  .demo{font-size:13px}
+  .tools{margin-bottom:8px}
+  label.sort{background:#f1f3f2}
+  .head{display:none}
+  li{grid-template-columns:40px 1fr 16px;padding-inline:0;gap:0 12px;padding-block:16px}
+  li+li::before{left:52px}
+  li>svg{grid-column:3;grid-row:1/3}
+  .avatar{grid-row:1/3;width:40px;height:40px;font-size:15px}
+  .agenda{grid-column:2;font-size:13px;color:var(--green);margin-top:4px}
+  time{display:none}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:96dvh;border-radius:24px 24px 0 0}
+  article{padding:0 24px 16px}
+  article .avatar{margin-top:0;width:56px;height:56px;font-size:20px}
+  h2{font-size:22px}
+}
+@media(max-width:400px){.demo{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.keyboard) :is(.bar button,nav button,li){transition:background-color .14s ease-out,transform .15s var(--ease)}
+  html:not(.keyboard) :is(.bar button,nav button):enabled:active{transform:scale(.97)}
+  html:not(.keyboard) li:active{background:#e6efeb;transform:scale(.993)}
+  html:not(.keyboard) dialog[open]{animation:arrive .20s var(--ease)}
+  @keyframes arrive{from{transform:translateY(12px) scale(.98);opacity:0}}
+  @media(max-width:760px){@keyframes arrive{from{transform:translateY(32px);opacity:.5}}}
+}
+
+main{padding-top:16px}
+.desk-context{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.desk-context a{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-4px;color:#006347;font-size:15px;font-weight:600;text-decoration:none}
+.desk-context a:hover{text-decoration:underline;text-underline-offset:3px}
+.desk-context .demo{width:auto;margin:0;text-align:right}
+.demo strong{font-weight:600;color:#435349}
+.demo span::before{content:'·';margin:0 6px 0 2px}
+@media(max-width:760px){
+  main{padding-top:8px}
+  .desk-context{margin-bottom:12px;gap:8px}
+  .desk-context a{font-size:14px;min-width:max-content}
+}
+@media(max-width:460px){
+  .demo span{display:block}
+  .demo span::before{content:none}
+}
+@media(max-width:345px){
+  .desk-context .demo{font-size:12px}
+}
+</style></head>
+<body>
+<aside><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="105" height="60.9" viewBox="0 0 105 60.9"><defs><clipPath id="a"><path d="M0 .238h104V60H0Zm0 0"/></clipPath><clipPath id="b"><path d="M.762 30.25c23.066 39.695 80.07 39.102 102.64 0a60 60 0 0 0-3.632-5.543C87.879 8.582 69.988.687 52.156.687 32.063.688 12.043 10.708.762 30.25m28.652 6.816C25.316 24.391 33.5 10.027 46.531 7.117c13.5-3.488 27.918 6.535 29.125 20.617a13.45 13.45 0 0 1-3.808 3.95q-.011.006-.016.007c-1.828 1.266-3.98 1.942-6.121 2.497-4.305 1.253-7.305 1.34-12.023 2.027-2.446.351-6.66 1.21-9.696 2.082 0 0-.004 0-.008.004a30 30 0 0 0-2.054.719.04.04 0 0 0-.032.011 32.4 32.4 0 0 0-9.976 6.172 32 32 0 0 0-3.07 3.18q-.107.122-.207.25A53.7 53.7 0 0 1 7.633 30.25a53.65 53.65 0 0 1 21.426-18.586c-7.641 8.93-8.657 23.973-2.168 33.902 1.238-1.257 2.953-2.754 4.535-3.793 3.804-2.582 8-4.316 8-4.316 5.668-2.336 11.027-3.234 15.351-3.508 3.422-.152 8.348-.73 12.024-1.933 2.84-.801 5.953-3.559 7.172-6.098a22.8 22.8 0 0 0-5.965.687c-2.934.743-3.88 1.61-5.883 1.715-6.984-.023-5.629-5.949-16.812-2.675l-.008.101c-.004-.027-.004-.062-.008-.094-3.434 1.07-6.578 2.621-10.434 4.793v-1.117a6 6 0 0 0 1.02-1.254c.27-.445.879-1.469.828-2.824-.027-.758-.281-2.043-.906-2.187-1.82-.149-4.293 2.214-4.72 4.46v9.012c.02.559-.468.914-.952.914a.84.84 0 0 1-.719-.383m46.629-1.16q-.005-.002-.004-.004c-.172-.062-.328-.375-.437-.511a.565.565 0 0 1 .14-.778 18 18 0 0 0 2.496-2.207c1.184-1.105 2.774-3.691 3.258-4.86a29.35 29.35 0 0 0-6.39-15.882A53.6 53.6 0 0 1 96.53 30.25a53.6 53.6 0 0 1-15.906 15.527l.008-.004c-8.875 6.059-21.461 8.106-27.48 8.051 1.226-.914 2.214-1.574 3.827-2.195 1.305-.52 3.274-1.188 6.946-2.473 3.129-1.062 10.117-3.793 13.379-6.101.445-.274 1.922-1.38 2.007-1.457 1.348-2.871 2.434-8.38 2.301-11.446a15.6 15.6 0 0 1-1.68 2.77s-.976 1.281-3.288 2.933a.58.58 0 0 1-.356.11c-.09 0-.18-.02-.246-.059m-27.168-5.113v-2.766c0-.156.117-.293.273-.316a17 17 0 0 1 1.825-.152.32.32 0 0 1 .336.316v2.734c.004.239-.223.348-.434.325a13 13 0 0 0-1.621.175c-.02.004-.035.004-.055.004a.323.323 0 0 1-.324-.32m7.188.305a22 22 0 0 0-1.747-.317c-.156-.02-.265-.117-.265-.23v-2.043c0-.145.176-.258.37-.235.606.07 1.216.165 1.821.282.14.027.238.12.238.23v2.086c0 .137-.144.238-.316.238a.5.5 0 0 1-.102-.011M43.7 32.324v-2.879c0-.133.086-.25.211-.3.637-.235 1.23-.446 1.8-.633a.318.318 0 0 1 .423.3v2.856a.31.31 0 0 1-.211.297c-.547.191-1.2.437-1.79.656a.4.4 0 0 1-.116.02.315.315 0 0 1-.317-.317m-5.18 2.235v-2.93a.32.32 0 0 1 .204-.3c.597-.235 1.195-.47 1.793-.696a.32.32 0 0 1 .433.297v2.93a.32.32 0 0 1-.203.3q-.898.342-1.789.695a.316.316 0 0 1-.437-.297m-3.598 1.774v-4.809c.055-.453.71-.523.86-.09v4.813c-.032.246-.243.379-.45.379a.42.42 0 0 1-.41-.293m33.613 1.273c2.442-.933 3.906 2.602 1.52 3.665q-.425.162-.801.16c-1.93 0-2.836-2.883-.719-3.825M54.551 44.47c-.285-.063-.426-.446-.551-.672a.603.603 0 0 1 .273-.832 22 22 0 0 1 3.18-1.211c.004-.004.016-.004.02-.004a21.2 21.2 0 0 1 4.363-.797.61.61 0 0 1 .66.578l.024.434a.613.613 0 0 1-.579.633c-.746.062-1.484.16-2.214.304h-.004a20 20 0 0 0-4.711 1.543.6.6 0 0 1-.461.024M44.203 55.062c-1.16-2.207-2.316-4.304-3.504-6.503-.586-1.032-.867-2.258-.656-3.45.441-3.12 4.023-5.07 6.871-3.734 2.64 1.094 3.738 4.57 2.316 7.008l-.023.047c-.816 1.52-1.68 3.097-2.504 4.629-.394.691-.734 1.433-1.152 2.129-.168.265-.395.39-.625.39-.281 0-.559-.183-.723-.516"/></clipPath><clipPath id="d"><path d="M37 11h20v16H37Zm0 0"/></clipPath><clipPath id="e"><path d="M40.79 11.91a.677.677 0 0 0-.677.68v12.129q-.626.263-1.277.566c-.39.184-.582.223-.856.41-.074.051-.136.102-.175.133-.024.027-.223.3-.125.586.101.297.492.496.906.383.57-.285 1.324-.64 2.23-1.024a38 38 0 0 1 3.133-1.136c1.176-.371 2.223-.707 3.574-.969 2.32-.45 4.872-.91 7.356.254.43.203.766.41.98.555.258.16.477.312.516.343q.177.123.3.215c-.038-.66-.21-1.75-1.019-2.543-.672-.656-1.695-1.02-4.347-.824-1.77.133-4.332.52-7.36 1.684V12.59a.68.68 0 0 0-.676-.68Zm0 0"/></clipPath><clipPath id="g"><path d="M57 14h17v13H57Zm0 0"/></clipPath><clipPath id="h"><path d="M58.39 14.934c-.37 0-.675.3-.675.671v9.555c.094.133.238.324.453.524.895.84 2.066.925 2.895.972.89.051 1.542-.047 2.234-.16.531-.082.883-.168 3.531-.836.332-.082.442-.105.617-.152.602-.156 1.09-.305 2.11-.477l.05-.011a24.4 24.4 0 0 1 4.051-.317 3.1 3.1 0 0 0-.676-1.254h-.003a3.16 3.16 0 0 0-2.371-1.074 3.16 3.16 0 0 0-1.997.707v-.004c.125-1.418-1.03-2.625-2.457-2.625h-.136a2.547 2.547 0 0 0-2.27 3.578l-.371.024a3.15 3.15 0 0 0-2.281-.973v-7.477a.675.675 0 0 0-.676-.671Zm9.083 10.18-.004.042-.063.004c.02-.012.047-.027.067-.047"/></clipPath><clipPath id="j"><path d="M42 43h5v5h-5Zm0 0"/></clipPath><clipPath id="k"><path d="M44.156 44.012a1.982 1.982 0 1 0 1.52 3.66 1.986 1.986 0 0 0 1.074-2.59 1.985 1.985 0 0 0-2.594-1.07"/></clipPath><linearGradient id="c" x1="-.042" x2="1.287" y1="0" y2="0" gradientTransform="rotate(51.395 20.397 15.637)scale(83.38105)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a354b0"/><stop offset=".07" stop-color="#a455b0"/><stop offset=".141" stop-color="#a75dab"/><stop offset=".215" stop-color="#ae6ba0"/><stop offset=".25" stop-color="#b27599"/><stop offset=".281" stop-color="#b77e90"/><stop offset=".336" stop-color="#c1917b"/><stop offset=".383" stop-color="#caa462"/><stop offset=".426" stop-color="#d5b745"/><stop offset=".445" stop-color="#dac134"/><stop offset=".469" stop-color="#e1cd1e"/><stop offset=".477" stop-color="#e2d019"/><stop offset=".531" stop-color="#cecf2c"/><stop offset=".605" stop-color="#adcd4a"/><stop offset=".688" stop-color="#86c96b"/><stop offset=".781" stop-color="#56c48f"/><stop offset=".789" stop-color="#55c490"/><stop offset="1" stop-color="#55c490"/></linearGradient><linearGradient id="f" x1=".338" x2=".622" y1="0" y2="0" gradientTransform="rotate(51.395 19.762 15.331)scale(83.38105)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b8808e"/><stop offset=".246" stop-color="#c1927a"/><stop offset=".367" stop-color="#c69c6d"/><stop offset=".477" stop-color="#cca65f"/><stop offset=".578" stop-color="#d1b051"/><stop offset=".684" stop-color="#d7ba40"/><stop offset=".785" stop-color="#ddc52d"/><stop offset=".883" stop-color="#e3d018"/><stop offset="1" stop-color="#dbcf20"/></linearGradient><linearGradient id="i" x1=".517" x2=".747" y1="0" y2="0" gradientTransform="rotate(51.395 35.028 22.677)scale(83.38105)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d4b548"/><stop offset=".152" stop-color="#dbc233"/><stop offset=".313" stop-color="#e3d018"/><stop offset=".594" stop-color="#d1cf29"/><stop offset="1" stop-color="#b2cd45"/></linearGradient><linearGradient id="l" x1=".676" x2=".749" y1="0" y2="0" gradientTransform="rotate(51.395 4.478 7.976)scale(83.38105)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cacf30"/><stop offset="1" stop-color="#b2cd46"/></linearGradient></defs><g clip-path="url(#a)"><g clip-path="url(#b)"><path fill="url(#c)" d="m63.445-49.36-91.879 73.356L40.72 110.61l91.879-73.355Zm0 0"/></g></g><g clip-path="url(#d)"><g clip-path="url(#e)"><path fill="url(#f)" d="M49.242 2.602 30.27 17.75l14.746 18.469L63.988 21.07Zm0 0"/></g></g><g clip-path="url(#g)"><g clip-path="url(#h)"><path fill="url(#i)" d="M67.45 7.16 51.972 19.516l11.95 14.964 15.476-12.355Zm0 0"/></g></g><g clip-path="url(#j)"><g clip-path="url(#k)"><path fill="url(#l)" d="m45.414 41.664-4.812 3.844 3.816 4.777 4.812-3.84Zm0 0"/></g></g></svg>ЮгПромТуризм</div><p>Кабинет организатора</p><nav aria-label="Сессии"><button data-filter="all"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20v-1a6 6 0 0 0-12 0v1M12.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3.5 3.5 0 0 1 0 6.5M17 14q4 1 4 6"/></svg>Все участники<small></small></button><button data-filter="plenary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/></svg>Пленарная сессия<small></small></button><button data-filter="industry"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg>Профориентация<small></small></button><button data-filter="digital"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10q2 0 2 2v14q0 2-2 2H7q-2 0-2-2V5q0-2 2-2ZM10 18h4"/></svg>Цифровой путь туриста<small></small></button><button data-filter="none"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12h8"/></svg>Без трека<small></small></button></nav></aside>
+<main>
+<div class="desk-context">
+  <a href="../">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+    К сайту форума
+  </a>
+  <div class="demo"><strong>Демонстрация</strong> <span>Данные вымышлены</span></div>
+</div>
+  <div class="heading"><h1>Участники</h1><span id="total" role="status"></span></div>
+  <div class="tools">
+    <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5"/></svg><input id="search" type="search" autocomplete="off" placeholder="Имя или организация" aria-label="Поиск по имени или организации"></label>
+    <label class="session"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><select id="filter" aria-label="Фильтр по сессиям"><option value="all">Все участники</option><option value="plenary">Пленарная сессия</option><option value="industry">Профориентация</option><option value="digital">Цифровой путь туриста</option><option value="none">Без трека</option></select></label>
+    <label class="sort"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4-4 4 4M7 4v16M13 17l4 4 4-4M17 20V4"/></svg><select id="order" aria-label="Сортировка"><option value="new">Сначала новые</option><option value="old">Сначала ранние</option><option value="name">По фамилии</option><option value="org">По организации</option></select></label>
+  </div>
+  <div id="list"><div class="head"><span>Участник</span><span>Сессии</span><span>Заявка</span></div><ul id="body" aria-label="Список участников"></ul></div>
+  <div id="empty" hidden><p>Участники не найдены</p><button id="reset">Сбросить фильтры</button></div>
+</main>
+<dialog id="card" aria-labelledby="name">
+  <div class="bar"><button id="prev" aria-label="Предыдущий участник"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="number"></span><button id="next" aria-label="Следующий участник"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button id="close" aria-label="Закрыть" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
+  <article aria-live="polite">
+    <div id="photo"></div><h2 id="name"></h2><p id="role"></p>
+    <dl><div><dt>Организация</dt><dd id="company"></dd></div><div><dt>Сессии</dt><dd id="sessions"></dd></div><div><dt>Заявка получена</dt><dd id="time"></dd></div></dl>
+  </article>
+</dialog>
+<script>(function run(rows, filters, modern) {
+  const $ = id => document.getElementById(id);
+  const search = $('search'), filter = $('filter'), order = $('order'), dialog = $('card');
+  const bySession = (person, id) => id === 'all' || (id === 'plenary' ? person[4] : person[5] === id);
+  const normalize = s => s.toLowerCase().replace(/ё/g, 'е').trim();
+  const controls = [...document.querySelectorAll('[data-filter]')];
+  const agenda = p => [p[4] && filters.plenary, p[5] !== 'none' && filters[p[5]]].filter(Boolean);
+  const initials = p => p[0].split(' ').slice(0, 2).map(s => s[0]).join('');
+  const avatar = p => '<span aria-hidden="true" class="avatar tone' + rows.indexOf(p)%4 + '">' + initials(p) + '</span>';
+  const chevron = $('next').innerHTML;
+  let visible = [], current, opener;
+  const matches = (p, query) => {
+    const text = normalize(p.slice(0,3).join(' '));
+    return query.split(/\s+/).every(word => text.includes(word));
+  };
+  function render() {
+    const pool = rows.filter(p => matches(p, normalize(search.value)));
+    visible = pool.filter(p => bySession(p, filter.value));
+    if (order.value === 'old') visible.reverse();
+    if (['name','org'].includes(order.value)) {
+      const key = order.value === 'org' ? 1 : 0;
+      visible.sort((a,b) => a[key].localeCompare(b[key], 'ru'));
+    }
+    for (const button of controls) {
+      const id = button.dataset.filter;
+      button.setAttribute('aria-pressed', id === filter.value);
+      button.querySelector('small').textContent = pool.filter(p => bySession(p,id)).length;
+    }
+    $('empty').hidden = visible.length > 0;
+    $('list').hidden = !visible.length;
+    $('total').textContent = modern ? visible.length : 'Показано ' + visible.length + ' из ' + rows.length;
+    $('body').innerHTML = visible.map((p,i) => {
+      const button = '<button aria-haspopup="dialog" data-row="' + i + '">' + p[0] + '</button>';
+      if (!modern) return '<tr><td>' + button + '</td><td>' + p[1] + '</td><td>' + p[2]+ '</td><td>14.12.2026 ' + p[3] + '</td><td>' + chevron + '</td></tr>';
+      return '<li>' + avatar(p) + '<div>' + button + '<span class="company">' + p[1] + '</span></div><div class="agenda">' +
+        (agenda(p).join('<br>') || 'Сессии не выбраны') + '</div><time>' + p[3] + '</time>' + chevron + '</li>';
+    }).join('');
+  }
+  function show(index) {
+    current = index;
+    const p = visible[index];
+    $('prev').disabled = index === 0;
+    $('next').disabled = index === visible.length - 1;
+    $('number').textContent = (index+1) + ' из ' + visible.length;
+    $('photo').innerHTML = modern ? avatar(p) : '';
+    $('name').textContent = p[0];
+    $('role').textContent = p[2];
+    $('company').textContent = p[1];
+    $('time').textContent = '14 декабря 2026, ' + p[3] + ' мск';
+    $('sessions').textContent = agenda(p).join('\n') || 'Не выбраны';
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  controls.forEach(button => button.onclick = () => { filter.value = button.dataset.filter; render(); });
+  search.oninput = filter.onchange = order.onchange = render;
+  $('reset').onclick = () => {search.value = ''; filter.value = 'all'; render(); search.focus();};
+  $('body').onclick = event => {
+    const item = event.target.closest('li,tr');
+    if (item) {opener = item.querySelector('button'); show(Number(opener.dataset.row));}
+  };
+  $('next').onclick = () => show(current+1);
+  $('prev').onclick = () => show(current-1);
+  $('close').onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target !== dialog) return;
+    const b = dialog.getBoundingClientRect();
+    if (event.clientX<b.left || event.clientX>b.right || event.clientY<b.top || event.clientY>b.bottom) dialog.close();
+  };
+  dialog.onclose = () => opener?.focus({preventScroll:true});
+  document.onkeydown = e => {
+    document.documentElement.classList.add('keyboard');
+    if (dialog.open && e.key === 'ArrowRight' && !$('next').disabled) show(current+1);
+    if (dialog.open && e.key === 'ArrowLeft' && !$('prev').disabled) show(current-1);
+  };
+  document.onpointerdown = () => document.documentElement.classList.remove('keyboard');
+  render();
+})([["Анисимова Дарья Романовна","АО «Кубанские сады»","Руководитель отдела маркетинга","13:27",true,"none"],["Черкасов Михаил Петрович","ООО «Маяк Юга»","Директор по развитию","13:10",false,"digital"],["Ковалева Елена Сергеевна","Туристическое бюро «Полдень»","Методист","12:53",true,"industry"],["Сафонов Андрей Олегович","Винодельня «Северный склон»","Руководитель экскурсионного центра","12:36",false,"none"],["Миронова Вера Павловна","ООО «Станичные традиции»","Коммерческий директор","12:19",true,"digital"],["Гордеев Антон Ильич","Завод «Южная механика»","Начальник отдела кадров","12:02",false,"industry"],["Крамаренко Ольга Викторовна","Музей «Живая история»","Куратор программ","11:45",true,"none"]],{"all":"Все участники","plenary":"Пленарная сессия","industry":"Профориентация","digital":"Цифровой путь туриста","none":"Без трека"},true);</script>
+</body></html>
