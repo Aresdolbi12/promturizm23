@@ -531,9 +531,13 @@ html.route-page body:has(dialog[open],.bd-menu[open],.plan-review.expanded) :is(
       <p class="hint" id="r34-website-error" role="alert" hidden=""></p></div></div></section>
         <section data-step-view="">
     <h2 tabindex="-1">Данные участника</h2><p class="note">* Обязательные вопросы.</p>
-    <div class="fields"><div class="field"><label for="r34-participant">ФИО участника <span aria-hidden="true">*</span></label>
-      <input id="r34-participant" data-field="participant" name="participant" type="text" inputmode="text" maxlength="180" required="" autocomplete="off" spellcheck="false" value="Демова Анна Игоревна">
-      <p class="hint" id="r34-participant-error" role="alert" hidden=""></p></div><div class="field"><label for="r34-position">Должность <span aria-hidden="true">*</span></label>
+    <div class="fields"><div class="field"><label for="r34-surname">Фамилия <span aria-hidden="true">*</span></label>
+      <input id="r34-surname" data-field="surname" name="surname" type="text" inputmode="text" maxlength="80" required="" autocomplete="off" spellcheck="false" autocapitalize="words" autocorrect="off" value="Демова">
+      <p class="hint" id="r34-surname-error" role="alert" hidden=""></p></div><div class="field"><label for="r34-firstName">Имя <span aria-hidden="true">*</span></label>
+      <input id="r34-firstName" data-field="firstName" name="firstName" type="text" inputmode="text" maxlength="80" required="" autocomplete="off" spellcheck="false" autocapitalize="words" autocorrect="off" value="Анна">
+      <p class="hint" id="r34-firstName-error" role="alert" hidden=""></p></div><div class="field"><label for="r34-patronymic">Отчество <span aria-hidden="true">*</span></label>
+      <input id="r34-patronymic" data-field="patronymic" name="patronymic" type="text" inputmode="text" maxlength="80" required="" autocomplete="off" spellcheck="false" autocapitalize="words" autocorrect="off" value="Игоревна">
+      <p class="hint" id="r34-patronymic-error" role="alert" hidden=""></p></div><div class="field"><label for="r34-position">Должность <span aria-hidden="true">*</span></label>
       <input id="r34-position" data-field="position" name="position" type="text" inputmode="text" maxlength="250" required="" autocomplete="off" spellcheck="false" value="Руководитель проектов">
       <p class="hint" id="r34-position-error" role="alert" hidden=""></p></div><div class="field"><label for="r34-phone">Контактный телефон <span aria-hidden="true">*</span></label>
       <input id="r34-phone" data-field="phone" name="phone" type="tel" inputmode="tel" maxlength="60" required="" autocomplete="off" spellcheck="false" value="+7 (000) 000-00-02">
@@ -568,7 +572,6 @@ html.route-page body:has(dialog[open],.bd-menu[open],.plan-review.expanded) :is(
     <p class="hint" id="r34-photo-error" role="alert" hidden=""></p>
   </div>
           </div>
-          <p class="privacy">Если вы не хотите, чтобы ваши фотографии и ФИО публиковали, свяжитесь с оргкомитетом по телефону <a href="tel:+78619920339">8 (861) 992-03-39</a>.</p>
           <p class="privacy"><a href="./legal/privacy/34/" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных</a></p>
         </section>
         <p id="r34-error" tabindex="-1" role="alert" hidden=""></p>
@@ -659,7 +662,6 @@ legend span{font-weight:450;color:var(--muted);white-space:nowrap;margin-left:.4
 .agreement .hint{padding:0 16px 14px 49px}
 .privacy{font-size:14px;margin-top:18px}
 .privacy a{color:var(--muted)}
-.privacy a[href^="tel:"]{color:var(--accent);white-space:nowrap}
 footer{padding-block:12px 20px;gap:12px}
 footer button{border-radius:24px;min-height:48px;padding-inline:24px;font-size:16px;font-weight:600;color:var(--accent)}
 #next,[data-finish]{color:white;background:var(--accent);min-width:168px}
@@ -837,12 +839,24 @@ function formatPhone(field) {
   field.value='+7 ('+digits.slice(1,4)+(digits.length>4 ? ') '+digits.slice(4,7) : '')+
     (digits.length>7 ? '-'+digits.slice(7,9) : '')+(digits.length>9 ? '-'+digits.slice(9) : '');
 }
+const nameFields = ['surname','firstName','patronymic'].map(name=>q('[name="'+name+'"]'));
+const cleanName = field=>field.value.replace(/\p{Zs}+/gu,' ').replace(/^ | $/g,'');
+function nameError(field) {
+  const value=cleanName(field);
+  if(!value) return {surname:'Укажите фамилию.',firstName:'Укажите имя.',patronymic:'Укажите отчество.'}[field.name];
+  if(!/^\p{L}[\p{L}\p{M}]*(?:[ '’‐‑-]\p{L}[\p{L}\p{M}]*)*$/u.test(value.replaceAll('ʼ','’')))
+    return 'Используйте буквы, пробелы, дефисы и апострофы.';
+  if(field.name==='patronymic' && [...nameFields.map(cleanName).join(' ')].length>180)
+    return 'ФИО вместе с пробелами не должно превышать 180 символов.';
+  return '';
+}
 function errorFor(field) {
   if(field.type==='checkbox') {
     if(!field.required || field.checked) return '';
     return field.name==='photo' ? 'Для отправки заявки через сайт нужно согласие на фотосъемку и публикацию фотографий и ФИО.'
       : 'Для отправки заявки дайте согласие на обработку персональных данных.';
   }
+  if(nameFields.includes(field)) return nameError(field);
   const value=field.value.trim();
   if(field.name==='website' && !validWebsite(value)) return 'Проверьте адрес сайта.';
   if(!value && !field.required) return '';
@@ -851,7 +865,7 @@ function errorFor(field) {
   if(field.type==='tel') return validPhone(value)?'':field.name==='phone'?'Укажите контактный телефон.':'Проверьте номер телефона организации.';
   if(!value) return {
     organization:'Укажите наименование организации.',industry:'Укажите сферу деятельности.',
-    participant:'Укажите ФИО участника.',position:'Укажите должность.',
+    position:'Укажите должность.',
   }[field.name];
   if(/[\p{C}\p{Zl}\p{Zp}]/u.test(value)) return 'Удалите непечатаемые символы.';
   if(value.length>field.maxLength) return 'Допустимо не более '+field.maxLength+' символов.';
@@ -904,9 +918,13 @@ main.addEventListener('input',event=>{
   if(field.type==='tel' && field.selectionStart===field.value.length &&
      !event.inputType?.startsWith('delete') && !event.isComposing) formatPhone(field);
   if(field.hasAttribute('aria-invalid')) setError(field,errorFor(field));
+  const patronymic=nameFields[2];
+  if(field!==patronymic && nameFields.includes(field) && patronymic.hasAttribute('aria-invalid'))
+    setError(patronymic,nameError(patronymic));
 });
 main.addEventListener('focusout',({target})=>{
   if(target.type==='tel') formatPhone(target);
+  if(nameFields.includes(target)) target.value=cleanName(target);
 });
 main.addEventListener('change',({target})=>{
   if(target.name!=='track') return;
