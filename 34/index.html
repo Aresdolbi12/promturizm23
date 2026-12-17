@@ -146,6 +146,11 @@ body:has(.plan-review.expanded) .forum-cookie{display:none}
   #contacts .approved-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 #breakfast .invitation-only {color:#85263c;font-weight:710;white-space:nowrap}
+.plan-toolbar button:not(#toggle-plan){padding-inline:1rem}
+@media(max-width:640px){
+ .plan-toolbar button:not(#toggle-plan){padding:0}
+ .plan-toolbar button:not(#toggle-plan) span{display:none}
+}
 
 /* A single floating action. The hero keeps its full viewport height. */
 html.route-page{
@@ -459,10 +464,6 @@ html.route-page body:has(dialog[open],.bd-menu[open],.plan-review.expanded) :is(
       <header class="plan-toolbar">
         <h3 id="plan-heading">Схема площадки</h3>
         <div>
-          <a href="./karta/" aria-label="Открыть схему отдельно">
-            <span>Открыть отдельно</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-10 10M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"></path></svg>
-          </a>
           <button type="button" aria-label="Развернуть схему" title="Развернуть схему" aria-pressed="false" id="toggle-plan">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"></path></svg>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"></path></svg>
@@ -503,7 +504,9 @@ html.route-page body:has(dialog[open],.bd-menu[open],.plan-review.expanded) :is(
       <input id="r34-organizationEmail" data-field="organizationEmail" name="organizationEmail" type="text" inputmode="email" maxlength="254" required="" autocomplete="off" spellcheck="false" autocapitalize="off" value="office@example.invalid">
       <p class="hint" id="r34-organizationEmail-error" role="alert" hidden=""></p></div><div class="field"><label for="r34-organizationPhone">Телефон <span aria-hidden="true">*</span></label>
       <input id="r34-organizationPhone" data-field="organizationPhone" name="organizationPhone" type="tel" inputmode="tel" maxlength="60" required="" autocomplete="off" spellcheck="false" value="+7 (000) 000-00-01">
-      <p class="hint" id="r34-organizationPhone-error" role="alert" hidden=""></p></div></div></section>
+      <p class="hint" id="r34-organizationPhone-error" role="alert" hidden=""></p></div><div class="field"><label for="r34-website">Сайт организации (необязательно)</label>
+      <input id="r34-website" data-field="website" name="website" type="text" inputmode="url" maxlength="500" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="пример.рф">
+      <p class="hint" id="r34-website-error" role="alert" hidden=""></p></div></div></section>
         <section data-step-view="">
     <h2 tabindex="-1">Данные участника</h2><p class="note">* Обязательные вопросы.</p>
     <div class="fields"><div class="field"><label for="r34-participant">ФИО участника <span aria-hidden="true">*</span></label>
@@ -584,7 +587,7 @@ button,label{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible{outline:3px solid #19754f;outline-offset:3px}
 a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
 .shell{
-  width:100%;height:min(41rem,100dvh - 2.5rem);border-radius:28px;overflow:hidden;
+  width:100%;height:min(43rem,100dvh - 2.5rem);border-radius:28px;overflow:hidden;
   display:grid;grid-template-columns:244px minmax(0,1fr);background:white;
 }
 aside{padding:40px 24px;overflow:auto;background:#f5f8f6;border-right:1px solid #e6ede8}
@@ -679,7 +682,7 @@ button:active{filter:brightness(.91)}
   .choice{padding:10px 12px;font-size:14px}
   #r34-done{padding-top:1rem}
 }
-@media(max-width:365px),(max-height:700px){
+@media(max-width:365px),(max-height:725px),(min-width:801px) and (max-width:910px){
   .main{--pad:16px}
   aside{padding:12px 16px 0}aside p{font-size:12px}
   ol{margin:12px 0 0}
@@ -782,6 +785,19 @@ function validEmail(value) {
       !/^\d+$/.test(labels.at(-1));
   } catch { return false; }
 }
+function validWebsite(value) {
+  if(!value) return true;
+  const parts=/^(?:https?:\/\/)?([\p{L}\p{N}.-]+)(?::([0-9]{1,5}))?(?:[/?#][^\s<>"\\]*)?$/iu.exec(value);
+  if(!parts || (parts[2] && (+parts[2]<1 || +parts[2]>65535))) return false;
+  const labels=parts[1].split('.');
+  if(labels.length<2 || !/^\p{L}/u.test(labels.at(-1)) ||
+     !labels.every(s=>/^[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?$/u.test(s))) return false;
+  try {
+    const host=new URL('https://'+parts[1]).hostname;
+    return host.length<=253 && host.split('.').every(s=>s.length<=63) &&
+      /^(?:[a-z]{2,}|xn--[a-z0-9-]+)$/.test(host.split('.').at(-1));
+  } catch { return false; }
+}
 function validPhone(value) {
   if(!/^\+?[\d(][\d(). \u00a0\u202f-]*$/.test(value)) return false;
   const digits=value.replace(/\D/g,'');
@@ -800,6 +816,8 @@ function formatPhone(field) {
 function errorFor(field) {
   if(field.type==='checkbox') return !field.required || field.checked ? '' : 'Для отправки заявки дайте согласие на обработку персональных данных.';
   const value=field.value.trim();
+  if(field.name==='website' && !validWebsite(value)) return 'Проверьте адрес сайта.';
+  if(!value && !field.required) return '';
   if(field.name==='inn') return validInn(value)?'':'Проверьте правильность ИНН.';
   if(field.inputMode==='email') return validEmail(value)?'':'Проверьте адрес электронной почты.';
   if(field.type==='tel') return validPhone(value)?'':field.name==='phone'?'Укажите контактный телефон.':'Проверьте номер телефона организации.';
