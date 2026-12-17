@@ -196,16 +196,33 @@ html.route-page a.r34-apply{
 html.route-page a.r34-apply:active{transform:scale(.97)}
 html.route-page body:has(dialog[open],.bd-menu[open],.plan-review.expanded) :is(.r34-apply,.forum-cookie:not([hidden])) {display:none}
 
-@media screen and (min-height:28.01rem){
- html.route-page body .forum-cookie:not([hidden]){
-  position:fixed;z-index:44;left:auto;right:max(var(--apply-gap),env(safe-area-inset-right));
-  bottom:calc(var(--apply-bottom) + var(--lift) + 4rem);width:min(25rem,46vw);margin:0;
- }
+html.route-page body .forum-cookie:not([hidden]){
+ position:fixed;z-index:44;left:max(var(--apply-gap),env(safe-area-inset-left));right:auto;
+ bottom:calc(var(--apply-bottom) + var(--lift));width:fit-content;max-width:calc(100% - 2 * var(--apply-gap));
+ display:flex;flex-flow:row nowrap;align-items:center;gap:.9rem;margin:0;padding:.75rem .8rem .75rem 1rem;
+ font:450 .92rem/1.35 "Medeo Sans",system-ui,sans-serif;color:#43594e;background:#fffaf0;
+ border:1px solid #163b2e20;border-radius:1.35rem;box-shadow:0 6px 26px #0f271e21,0 1px 3px #0f271e0d;
 }
-@media screen and (min-width:67rem) and (min-height:28.01rem){
- html.route-page body .forum-cookie:not([hidden]){
-  right:calc(max(var(--apply-gap),env(safe-area-inset-right)) + 18rem);bottom:calc(var(--apply-bottom) + var(--lift));
- }
+html.route-page body .forum-cookie:not([hidden]) svg{flex:none;width:2.1rem;height:2.1rem;color:#17543f}
+html.route-page body .forum-cookie:not([hidden]) a{display:inline-block;margin:0 0 .1rem;color:#104938;font-weight:625;text-underline-offset:.2em;text-decoration-color:#8ba994}
+html.route-page body .forum-cookie:not([hidden]) button{flex:none;min-height:44px;padding:.6rem 1.05rem;border:0;border-radius:2rem;color:#fffaf0;background:#005942;font:inherit;font-weight:610}
+html.route-page body .forum-cookie:not([hidden]) button:hover{background:#003e2f}
+html.route-page body .forum-cookie:not([hidden]) :is(button,a):focus-visible{outline:3px solid #a85808;outline-offset:3px}
+/* Keep the title in place while the notice uses the lower left of the hero. */
+@media(min-width:701px) and (min-height:28.01rem) and (orientation:landscape){
+ body:has(.forum-cookie:not([hidden])) .bd-hero .bd-main-apply{visibility:hidden}
+}
+@media(min-width:701px) and (max-height:42rem){
+ html.route-page body .forum-cookie:not([hidden]){padding:.35rem .45rem .35rem .8rem;bottom:calc(.6rem + var(--lift))}
+ html.route-page body .forum-cookie:not([hidden]) p{display:none}
+}
+@media(max-width:46rem){
+ html.route-page body .forum-cookie:not([hidden]){bottom:calc(var(--apply-bottom) + var(--lift) + 3.6rem)}
+}
+@media(max-width:29rem){
+ html.route-page body .forum-cookie:not([hidden]){gap:.65rem;font-size:.875rem;padding:.65rem .7rem .65rem .95rem}
+ html.route-page body .forum-cookie:not([hidden]) svg{display:none}
+ html.route-page body .forum-cookie:not([hidden]) button{padding-inline:.85rem}
 }
 @media(max-width:700px){
  .bd-approved .bd-hero .bd-main-apply{display:none}
@@ -228,15 +245,7 @@ html.route-page body:has(dialog[open],.bd-menu[open],.plan-review.expanded) :is(
  #contacts li+li{margin-top:.3rem}
  #contacts .approved-colophon{gap:.15rem;margin-top:.7rem;padding-top:.45rem;font-size:.78rem;line-height:1.3}
 }
-@media screen and (max-width:700px) and (min-height:28.01rem){
- html.route-page body .forum-cookie:not([hidden]){
-  bottom:calc(var(--apply-bottom) + var(--lift) + 3.5rem);left:max(var(--apply-gap),env(safe-area-inset-left));
-  width:auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.6rem;font-size:.88rem;padding:.7rem;
- }
- html.route-page body .forum-cookie button{padding-inline:.6rem}
-}
 @media(max-width:420px) and (max-height:680px){
- html.route-page body .forum-cookie:not([hidden]){font-size:.81rem;padding:.45rem .6rem}
  .v32-opening .bd-stage .bd-titles{padding-top:.75rem}
 }
 @media(max-height:28rem),(max-width:440px) and (max-height:34rem){
@@ -1021,7 +1030,7 @@ show(0,false);
 followRegistration();
 window.addEventListener('hashchange',followRegistration);
 
-})();</script></div><script type="module">var e=document.querySelector(`.approved-body`),t=e?.querySelector(`[data-journey-window]`);if(e&&t){let n=matchMedia(`(prefers-reduced-motion: reduce)`),r=0,i=()=>{r=0;let n=e.getBoundingClientRect(),i=(window.innerHeight*.74-n.top)/n.height;t.setAttribute(`height`,String(Math.max(0,Math.min(1,i))*2400))},a=()=>{document.hidden||n.matches||r||(r=requestAnimationFrame(i))},o=()=>{cancelAnimationFrame(r),r=0,n.matches?t.setAttribute(`height`,`2400`):a()};`ResizeObserver`in window&&new ResizeObserver(a).observe(e),window.addEventListener(`scroll`,a,{passive:!0}),window.addEventListener(`resize`,a,{passive:!0}),document.addEventListener(`visibilitychange`,o),n.addEventListener(`change`,o),o()}</script></main><footer class="approved-footer v27-footer" id="contacts" aria-labelledby="approved-contacts-title"><div class="rb-wrap"><div class="approved-foot-grid"><div class="approved-foot-brand"><a href="#main"><img src="./brand/mark.svg" alt="" width="48" height="32">ПромТуризмЮга</a><p>Южно-Российский форум промышленного туризма</p></div><nav class="approved-foot-nav" aria-label="Разделы в подвале"><a href="#forum">О форуме</a><a href="#region">Промышленный туризм в Краснодарском крае</a><a href="#program">Программа</a><a href="#speakers">Спикеры</a><a href="#venue">Место проведения</a><a href="#excursions">Экскурсии</a><a href="#partners">Партнеры</a></nav><section><h2 id="approved-contacts-title">Контакты</h2><p>Организационный комитет</p><address><a href="tel:+78619920339">8 (861) 992-03-39</a><a href="tel:+78619920347">8 (861) 992-03-47</a><a href="mailto:info@xn--23-slcdtckhjcvm.xn--p1ai">info@промтуризм23.рф</a></address></section><section><h2>Организаторы:</h2><ul><li><a target="_blank" rel="noopener noreferrer" href="https://frpkk.ru/">Фонд развития промышленности Краснодарского края</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://kuban.tpprf.ru/ru/">Торгово-промышленная палата Краснодарского края</a></li></ul></section></div><div class="approved-colophon"><span>промтуризм23.рф</span><a href="./legal/privacy/34/">Политика обработки персональных данных</a></div></div></footer><aside class="forum-cookie" aria-label="Cookie и данные браузера" hidden="" data-astro-cid-fmsve5l5=""><div data-astro-cid-fmsve5l5=""><p data-astro-cid-fmsve5l5="">Сайт запоминает закрытие этого уведомления в вашем браузере.</p><a href="./legal/privacy/34/" data-astro-cid-fmsve5l5="">О cookie и данных браузера</a></div><button type="button" data-astro-cid-fmsve5l5="">Понятно</button></aside><script>
+})();</script></div><script type="module">var e=document.querySelector(`.approved-body`),t=e?.querySelector(`[data-journey-window]`);if(e&&t){let n=matchMedia(`(prefers-reduced-motion: reduce)`),r=0,i=()=>{r=0;let n=e.getBoundingClientRect(),i=(window.innerHeight*.74-n.top)/n.height;t.setAttribute(`height`,String(Math.max(0,Math.min(1,i))*2400))},a=()=>{document.hidden||n.matches||r||(r=requestAnimationFrame(i))},o=()=>{cancelAnimationFrame(r),r=0,n.matches?t.setAttribute(`height`,`2400`):a()};`ResizeObserver`in window&&new ResizeObserver(a).observe(e),window.addEventListener(`scroll`,a,{passive:!0}),window.addEventListener(`resize`,a,{passive:!0}),document.addEventListener(`visibilitychange`,o),n.addEventListener(`change`,o),o()}</script></main><footer class="approved-footer v27-footer" id="contacts" aria-labelledby="approved-contacts-title"><div class="rb-wrap"><div class="approved-foot-grid"><div class="approved-foot-brand"><a href="#main"><img src="./brand/mark.svg" alt="" width="48" height="32">ПромТуризмЮга</a><p>Южно-Российский форум промышленного туризма</p></div><nav class="approved-foot-nav" aria-label="Разделы в подвале"><a href="#forum">О форуме</a><a href="#region">Промышленный туризм в Краснодарском крае</a><a href="#program">Программа</a><a href="#speakers">Спикеры</a><a href="#venue">Место проведения</a><a href="#excursions">Экскурсии</a><a href="#partners">Партнеры</a></nav><section><h2 id="approved-contacts-title">Контакты</h2><p>Организационный комитет</p><address><a href="tel:+78619920339">8 (861) 992-03-39</a><a href="tel:+78619920347">8 (861) 992-03-47</a><a href="mailto:info@xn--23-slcdtckhjcvm.xn--p1ai">info@промтуризм23.рф</a></address></section><section><h2>Организаторы:</h2><ul><li><a target="_blank" rel="noopener noreferrer" href="https://frpkk.ru/">Фонд развития промышленности Краснодарского края</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://kuban.tpprf.ru/ru/">Торгово-промышленная палата Краснодарского края</a></li></ul></section></div><div class="approved-colophon"><span>промтуризм23.рф</span><a href="./legal/privacy/34/">Политика обработки персональных данных</a></div></div></footer><aside class="forum-cookie" aria-label="Cookie и данные браузера" hidden="" data-astro-cid-fmsve5l5=""><svg aria-hidden="true" viewBox="0 0 36 36" fill="none"><path d="M32.8 17.6A15 15 0 1 1 18 3a7 7 0 0 0 7 8 7 7 0 0 0 7.8 6.6Z" fill="#f3c674" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><g fill="currentColor"><circle cx="12" cy="13" r="2"></circle><circle cx="13.5" cy="24" r="2.1"></circle><circle cx="22" cy="20" r="1.8"></circle><circle cx="30" cy="7" r="1.5"></circle></g></svg><div data-astro-cid-fmsve5l5=""><a href="./legal/privacy/34/" data-astro-cid-fmsve5l5="">Cookie и данные сайта</a><p data-astro-cid-fmsve5l5="">Браузер запомнит ваш выбор.</p></div><button type="button" data-astro-cid-fmsve5l5="">Понятно</button></aside><script>
   (() => {
     const notice = document.currentScript.previousElementSibling;
     const key = 'promturizm23.browser-notice.v1';
